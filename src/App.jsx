@@ -43,7 +43,7 @@ import Community from './pages/Community/Community';
 import RoadmapSheet from './pages/roadmapPages/RoadmapSheet';
 import RoadmapAdminPage from './pages/roadmapPages/RoadmapAdminPage';
 
-export const serverUrl = "http://localhost:5000";
+export const serverUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function App() {
   useGetCurrentUser();

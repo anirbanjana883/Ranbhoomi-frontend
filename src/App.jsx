@@ -50,6 +50,7 @@ function App() {
   const { userData, loading } = useSelector(state => state.user);
   const location = useLocation();
 
+  console.log("vite cache clearing check ");
   // Strict UI Requirement: Nav is ONLY visible on the Home page ('/')
   const isHomePage = location.pathname === '/';
 
@@ -137,8 +138,8 @@ function App() {
           <Route path='/contest/:slug' element={userData ? <ContestDetailsPage /> : <Navigate to="/login" />} />
           <Route path='/contest/:slug/problem/:problemSlug' element={userData ? <ContestInterface /> : <Navigate to="/login" />} />
           <Route path='/contest/:slug/ranking' element={userData ? <ContestRankingPage /> : <Navigate to="/login" />} />
-          <Route path="/contest/create-private" element={<CreatePrivateContest />} /> 
-          <Route path="/contest/edit-private/:slug" element={<EditPrivateContest />} />
+         <Route path="/contest/create-private" element={userData ? <CreatePrivateContest /> : <Navigate to="/login" />} />
+          <Route path="/contest/edit-private/:slug" element={userData ? <EditPrivateContest /> : <Navigate to="/login" />} />
 
           {/* Interview System */}
           <Route path='/interview' element={userData ? <InterviewLobby /> : <Navigate to="/login" />} />
@@ -150,7 +151,7 @@ function App() {
 
           {/* Monetization & Community */}
           <Route path='/premium' element={<PricingSection />} />
-          <Route path="/community" element={<Community />} />
+          <Route path="/community" element={userData ? <Community /> : <Navigate to="/login" />} />
         </Routes>
       </main>
     </div>

@@ -1,6 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
-import { serverUrl } from "../App"; 
+import API from "../api/axios";
 
 
 export const fetchUser = createAsyncThunk(
@@ -8,9 +7,7 @@ export const fetchUser = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
 
-      const response = await axios.get(`${serverUrl}/api/user/getcurrentuser`, {
-        withCredentials: true, 
-      });
+      const response = await API.get(`/user/getcurrentuser`);
       return response.data;
     } catch (error) {
       return rejectWithValue(error.response?.data || "Login failed");

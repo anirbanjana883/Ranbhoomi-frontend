@@ -23,7 +23,7 @@ import ConsolePane from "../../component/ProblemPageComponent/ConsolePane";
 import AIChatPanel from "../../component/ProblemPageComponent/AIChatPanel";
 
 // Use your actual backend Socket URL here
-const SOCKET_URL = "http://localhost:5000";
+const SOCKET_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 // --- Loading Spinner (Clean TUF Style) ---
 const LoadingSpinner = () => (

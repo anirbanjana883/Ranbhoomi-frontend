@@ -1,13 +1,12 @@
 import axios from "axios";
 
-export const serverUrl = "http://localhost:5000";
+export const serverUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const API = axios.create({
-  baseURL: `${serverUrl}/api`,
-  withCredentials: true 
+  baseURL: `${serverUrl}/api`, 
+  withCredentials: true    
 });
 
-// Automatically catch 401/403 errors (Expired Cookie) globally
 API.interceptors.response.use(
   (response) => response,
   (error) => {

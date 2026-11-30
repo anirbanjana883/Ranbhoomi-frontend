@@ -14,7 +14,7 @@ export default function ProfileSummary({
             
             <div className={cardStyle}>
               <h2 className={headingStyle}>
-                <FaFireAlt size={14} className="text-orange-500" /> Consistency Graph
+                <FaFireAlt size={14} className="text-brand-400" /> Consistency Graph
               </h2>
               <div className="w-full overflow-x-auto pb-2 custom-scrollbar">
                 <div className="min-w-[700px]">
@@ -91,7 +91,7 @@ export default function ProfileSummary({
                           <span className="text-zinc-400 font-semibold">{sub.language}</span>
                         </div>
                       </div>
-                      <span className={`shrink-0 text-xs px-2.5 py-1 rounded font-semibold uppercase tracking-wide border ${sub.status === "Accepted" ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30" : "bg-orange-500/10 text-orange-400 border-orange-500/30"}`}>
+                      <span className={`shrink-0 text-xs px-2.5 py-1 rounded font-semibold uppercase tracking-wide border ${sub.status === "Accepted" ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30" : "bg-brand-500/10 text-brand-400 border-brand-500/30"}`}>
                         {sub.status === "Accepted" ? "AC" : "WA"}
                       </span>
                     </div>)}

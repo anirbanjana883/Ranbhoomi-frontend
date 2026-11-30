@@ -35,7 +35,7 @@ export default function PostCard({
           </div>
 
           
-          <h3 className="text-base md:text-lg font-bold text-zinc-100 leading-tight mb-2 line-clamp-2 group-hover:text-orange-400 transition-colors duration-200 tracking-tight">
+          <h3 className="text-base md:text-lg font-bold text-zinc-100 leading-tight mb-2 line-clamp-2 group-hover:text-brand-400 transition-colors duration-200 tracking-tight">
             {post.title}
           </h3>
 
@@ -67,7 +67,7 @@ export default function PostCard({
               {isOwn && <button onClick={e => {
               e.stopPropagation();
               onDelete(post._id);
-            }} className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide font-bold text-zinc-600 hover:text-orange-500 transition-colors" title="Delete Post">
+            }} className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide font-bold text-zinc-600 hover:text-brand-400 transition-colors" title="Delete Post">
                   <FaTrashAlt size={10} /> Delete
                 </button>}
             </div>

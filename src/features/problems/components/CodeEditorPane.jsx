@@ -53,7 +53,7 @@ function CodeEditorPane({
       
       <div className={paneHeaderStyle}>
         <div className="flex gap-2">
-          <select value={selectedLanguage} onChange={handleLanguageChange} className="bg-zinc-900 border border-zinc-700 text-zinc-200 text-xs rounded-md px-2.5 py-1 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 appearance-none cursor-pointer hover:border-zinc-600 transition-colors">
+          <select value={selectedLanguage} onChange={handleLanguageChange} className="bg-zinc-900 border border-zinc-700 text-zinc-200 text-xs rounded-md px-2.5 py-1 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 appearance-none cursor-pointer hover:border-zinc-600 transition-colors">
             {problem?.starterCode?.map(sc => <option key={sc.language} value={sc.language}>
                 {sc.language.charAt(0).toUpperCase() + sc.language.slice(1)}
               </option>)}
@@ -82,7 +82,7 @@ function CodeEditorPane({
                 <div className="mb-4">
                     <label className="text-zinc-400 text-xs block mb-1.5 font-medium">Theme</label>
                     <div className="grid grid-cols-1 gap-2">
-                        {['vscode', 'dracula', 'github'].map(t => <button key={t} onClick={() => setThemeName(t)} className={`text-left px-3 py-1.5 text-xs rounded-md border transition-all ${themeName === t ? 'bg-orange-500/10 border-orange-500/50 text-orange-400 font-medium' : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'}`}>
+                        {['vscode', 'dracula', 'github'].map(t => <button key={t} onClick={() => setThemeName(t)} className={`text-left px-3 py-1.5 text-xs rounded-md border transition-all ${themeName === t ? 'bg-brand-500/10 border-brand-500/50 text-brand-400 font-medium' : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'}`}>
                                 {t.charAt(0).toUpperCase() + t.slice(1)}
                             </button>)}
                     </div>
@@ -92,9 +92,9 @@ function CodeEditorPane({
                 <div>
                     <div className="flex justify-between text-xs mb-1.5">
                         <label className="text-zinc-400 font-medium">Font Size</label>
-                        <span className="text-orange-400 font-mono">{fontSize}px</span>
+                        <span className="text-brand-400 font-mono">{fontSize}px</span>
                     </div>
-                    <input type="range" min="12" max="24" step="1" value={fontSize} onChange={e => setFontSize(parseInt(e.target.value))} className="w-full accent-orange-500 h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer" />
+                    <input type="range" min="12" max="24" step="1" value={fontSize} onChange={e => setFontSize(parseInt(e.target.value))} className="w-full accent-brand-500 h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer" />
                 </div>
             </div>}
           </div>

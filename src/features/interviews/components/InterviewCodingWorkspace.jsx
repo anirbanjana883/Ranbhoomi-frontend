@@ -97,7 +97,7 @@ const InterviewCodingWorkspace = ({
 
       
       <div onMouseDown={handleMouseDownHorizontal} className="w-2 h-full cursor-col-resize flex flex-col justify-center items-center group z-10 hover:bg-zinc-800/50 rounded transition-colors shrink-0" title="Drag to resize panels">
-        <div className="h-8 w-[3px] bg-zinc-700 rounded-full group-hover:bg-orange-500 transition-colors"></div>
+        <div className="h-8 w-[3px] bg-zinc-700 rounded-full group-hover:bg-brand-500 transition-colors"></div>
       </div>
 
       
@@ -120,7 +120,7 @@ const InterviewCodingWorkspace = ({
         
         <div onMouseDown={handleMouseDownVertical} className="h-[36px] shrink-0 w-full bg-zinc-900 border border-zinc-800 rounded-lg flex justify-between items-center px-4 cursor-row-resize z-10 group  select-none" title="Drag to resize console">
           <div className="flex items-center gap-2 text-xs font-bold text-zinc-400 uppercase tracking-wide group-hover:text-zinc-300 transition-colors">
-            <span className="w-8 h-[3px] bg-zinc-700 rounded-full group-hover:bg-orange-500 transition-colors mr-2"></span>
+            <span className="w-8 h-[3px] bg-zinc-700 rounded-full group-hover:bg-brand-500 transition-colors mr-2"></span>
             Console
           </div>
 

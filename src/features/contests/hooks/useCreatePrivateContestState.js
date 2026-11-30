@@ -95,7 +95,7 @@ export default function useCreatePrivateContestState() {
   const minutes = Array.from({
     length: 60
   }, (_, i) => i.toString().padStart(2, "0"));
-  const buttonStyle = `w-full bg-orange-500 text-zinc-950 font-bold rounded-lg py-3  hover:bg-orange-700 transition-all hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed`;
+  const buttonStyle = `w-full bg-brand-500 text-zinc-950 font-bold rounded-lg py-3  hover:bg-brand-700 transition-all hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed`;
   return {
     navigate,
     handleSubmit,

@@ -42,7 +42,7 @@ export default function EditProblemPage() {
     getDifficultyColor
   } = useEditProblemState();
   if (loading) return <LoadingSpinner />;
-  return <div className="h-screen flex flex-col bg-zinc-950 text-zinc-300 font-sans selection:bg-orange-500/30 overflow-hidden">
+  return <div className="h-screen flex flex-col bg-zinc-950 text-zinc-300 font-sans selection:bg-brand-500/30 overflow-hidden">
       
       
       <header className="shrink-0 h-16 px-4 sm:px-6 lg:px-8 bg-zinc-950 border-b border-zinc-800 z-20 flex items-center justify-between ">
@@ -54,7 +54,7 @@ export default function EditProblemPage() {
           <div className="w-px h-5 bg-zinc-800 shrink-0 hidden sm:block" />
           <div className="min-w-0 flex flex-col justify-center">
             <h1 className="text-sm sm:text-base font-bold text-zinc-100 tracking-tight leading-none truncate flex items-center gap-2">
-               <FaFire className="text-orange-500" size={14} /> Edit Problem
+               <FaFire className="text-brand-400" size={14} /> Edit Problem
             </h1>
             <p className="text-xs uppercase tracking-wide font-bold text-zinc-500 leading-none mt-1 hidden sm:block">
               {slug}
@@ -66,7 +66,7 @@ export default function EditProblemPage() {
           <button onClick={handleSaveDraft} type="button" disabled={saving || loadingDropdowns} className={buttonSecondaryStyle}>
             Save Draft
           </button>
-          <button onClick={handleSubmit} disabled={saving || loadingDropdowns} className="bg-orange-500 hover:bg-orange-500 text-zinc-950 font-bold tracking-wider uppercase rounded-md py-2 px-5 text-xs transition-colors  disabled:opacity-50 flex items-center gap-2">
+          <button onClick={handleSubmit} disabled={saving || loadingDropdowns} className="bg-brand-500 hover:bg-brand-500 text-zinc-950 font-bold tracking-wider uppercase rounded-md py-2 px-5 text-xs transition-colors  disabled:opacity-50 flex items-center gap-2">
             {saving ? "Saving..." : <><FaSave size={12} /> Publish Updates</>}
           </button>
         </div>

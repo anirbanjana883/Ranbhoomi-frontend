@@ -29,7 +29,7 @@ export default function ContestTimer({
   const isCritical = timeLeft < 300;
   return <div className={`
       flex items-center gap-2 px-3 py-1.5 rounded border font-mono text-sm font-bold transition-colors duration-300
-      ${isCritical ? "text-orange-400 border-orange-500/50 bg-orange-500/10 animate-pulse" : "text-zinc-300 border-zinc-700 bg-zinc-900"}
+      ${isCritical ? "text-brand-400 border-brand-500/50 bg-brand-500/10 animate-pulse" : "text-zinc-300 border-zinc-700 bg-zinc-900"}
     `}>
       <FaClock className={isCritical ? "animate-spin" : "text-zinc-500"} size={12} />
       <span>{formatTime(timeLeft)}</span>

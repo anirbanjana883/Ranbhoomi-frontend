@@ -33,13 +33,13 @@ export const MultiSelect = ({
         {Icon && <Icon size={10} />} {label}
       </label>
       
-      <div className="min-h-[42px] p-1.5 bg-zinc-950 rounded-md border border-zinc-800 flex flex-wrap gap-2 items-center focus-within:border-orange-500 focus-within:ring-1 focus-within:ring-orange-500 transition-all cursor-text " onClick={() => setIsOpen(true)}>
+      <div className="min-h-[42px] p-1.5 bg-zinc-950 rounded-md border border-zinc-800 flex flex-wrap gap-2 items-center focus-within:border-brand-500 focus-within:ring-1 focus-within:ring-brand-500 transition-all cursor-text " onClick={() => setIsOpen(true)}>
         {selected.map(item => <span key={item} className="flex items-center gap-1.5 px-2 py-1 bg-zinc-800 border border-zinc-700 text-zinc-300 rounded-md text-xs font-medium capitalize select-none">
             {item.replace(/-/g, " ")}
             <button type="button" aria-label={`Remove ${item}`} onClick={e => {
           e.stopPropagation();
           handleRemove(item);
-        }} className="text-zinc-500 hover:text-orange-400 transition-colors"><FaTimes size={10} /></button>
+        }} className="text-zinc-500 hover:text-brand-400 transition-colors"><FaTimes size={10} /></button>
           </span>)}
         <input id={inputId} type="text" value={searchTerm} onFocus={() => setIsOpen(true)} onKeyDown={event => {
         if (event.key === 'Escape') setIsOpen(false);

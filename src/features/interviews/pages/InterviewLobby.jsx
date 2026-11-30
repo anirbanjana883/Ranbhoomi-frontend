@@ -12,8 +12,8 @@ function InterviewLobby() {
         p-8 flex flex-col items-start cursor-pointer group
     `;
   const primaryButtonStyle = `
-        w-full mt-6 bg-orange-500 text-zinc-950 font-semibold rounded-md py-2.5 px-4 
-        transition-colors hover:bg-orange-500  
+        w-full mt-6 bg-brand-500 text-zinc-950 font-semibold rounded-md py-2.5 px-4
+        transition-colors hover:bg-brand-500
         flex justify-center items-center gap-2
     `;
   const disabledButtonStyle = `
@@ -36,7 +36,7 @@ function InterviewLobby() {
                     <h1 className="text-sm sm:text-base font-bold text-zinc-100 tracking-tight leading-none truncate">
                         Ranbhoomi
                     </h1>
-                    <p className="text-xs uppercase tracking-wide font-bold text-orange-500 leading-none mt-1 hidden sm:block">
+                    <p className="text-xs uppercase tracking-wide font-bold text-brand-400 leading-none mt-1 hidden sm:block">
                         Interview Workspace
                     </p>
                 </div>
@@ -47,12 +47,12 @@ function InterviewLobby() {
                 <div className="max-w-5xl w-full mx-auto">
                     
                     
-                    <div className="mb-10 text-center md:text-left">
+                    <div className="practice-intro mb-10 text-center md:text-left">
                         <h1 className="text-3xl md:text-4xl font-semibold text-zinc-100 tracking-tight mb-3">
-                            Interview <span className="text-orange-500">Arena</span>
+                            Interview <span className="text-brand-400">Arena</span>
                         </h1>
                         <p className="text-zinc-400 text-sm md:text-base max-w-2xl">
-                            Prepare for your next technical round. Choose between a live peer-to-peer coding interview or practice against an AI bot.
+                            Prepare for your next technical round in a live coding session with a peer. AI mock interviews are coming soon.
                         </p>
                     </div>
 
@@ -61,11 +61,11 @@ function InterviewLobby() {
                         
                         <div className={cardStyle} onClick={() => setIsModalOpen(true)}>
                             
-                            <div className="absolute top-0 left-0 w-full h-1 bg-zinc-800 group-hover:bg-orange-500 transition-colors duration-200"></div>
+                            <div className="absolute top-0 left-0 w-full h-1 bg-zinc-800 group-hover:bg-brand-500 transition-colors duration-200"></div>
                             
                             
                             <div className="w-12 h-12 bg-zinc-950 rounded-lg flex items-center justify-center mb-6 border border-zinc-800 group-hover:border-zinc-700 transition-colors duration-200">
-                                <FaUsers className="text-xl text-orange-500" />
+                                <FaUsers className="text-xl text-brand-400" />
                             </div>
                             
                             <h2 className="text-xl font-bold text-zinc-100 tracking-tight mb-2">

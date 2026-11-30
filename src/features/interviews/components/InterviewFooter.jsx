@@ -76,7 +76,7 @@ const FooterTabButton = ({
   const textStyle = isActive ? "bg-zinc-800 text-zinc-100 " : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900";
   const labelStyle = isActive ? "text-xs uppercase tracking-wide font-bold" : "text-xs uppercase tracking-wide font-semibold";
   return <button onClick={onClick} title={label} className={`${common} ${textStyle}`}>
-      <span className={isActive ? "text-orange-500" : "text-zinc-500"}>{icon}</span>
+      <span className={isActive ? "text-brand-400" : "text-zinc-500"}>{icon}</span>
       <span className={`${labelStyle} hidden sm:inline`}>{label}</span>
     </button>;
 };
@@ -89,12 +89,12 @@ const FooterControlButton = ({
 }) => {
   const base = "w-9 h-9 rounded-full transition-all duration-200 flex items-center justify-center focus:outline-none cursor-pointer";
   if (isToggled) {
-    return <button onClick={onClick} title={title} className={`${base} bg-orange-500/10 border border-orange-500/20 text-orange-500 hover:bg-orange-500/20`}>
+    return <button onClick={onClick} title={title} className={`${base} bg-brand-500/10 border border-brand-500/20 text-brand-400 hover:bg-brand-500/20`}>
         {children}
       </button>;
   }
   if (isDanger) {
-    return <button onClick={onClick} title={title} className={`${base} bg-orange-500 text-zinc-950 hover:bg-orange-500 `}>
+    return <button onClick={onClick} title={title} className={`${base} bg-brand-500 text-zinc-950 hover:bg-brand-500 `}>
         {children}
       </button>;
   }

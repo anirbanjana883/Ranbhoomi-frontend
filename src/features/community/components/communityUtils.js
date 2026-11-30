@@ -10,10 +10,10 @@ export function timeAgo(date) {
 }
 export function planBadgeClass(plan) {
   if (plan === 'Gladiator') return 'text-amber-400 bg-amber-500/10 border-amber-500/20';
-  if (plan === 'Warrior') return 'text-orange-400 bg-orange-500/10 border-orange-500/20';
+  if (plan === 'Warrior') return 'text-brand-400 bg-brand-500/10 border-brand-500/20';
   return null;
 }
-const AVATAR_COLORS = ['bg-orange-500', 'bg-amber-600', 'bg-emerald-600', 'bg-blue-600', 'bg-violet-600', 'bg-pink-600', 'bg-cyan-600'];
+const AVATAR_COLORS = ['bg-brand-500', 'bg-amber-600', 'bg-emerald-600', 'bg-blue-600', 'bg-violet-600', 'bg-pink-600', 'bg-cyan-600'];
 export function avatarColor(name = '') {
   if (!name) return 'bg-zinc-700';
   const charCode = name.charCodeAt(0) || 0;

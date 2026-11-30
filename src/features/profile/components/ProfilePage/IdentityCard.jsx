@@ -23,7 +23,7 @@ export default function IdentityCard({
               <div className="mt-5 flex flex-wrap justify-center gap-2">
                 {user.role === "admin" && <span className={`${badgeStyle} bg-emerald-500/10 text-emerald-400 border-emerald-500/20`}><FaCrown size={10} /> Admin</span>}
                 {user.role === "master" && <span className={`${badgeStyle} bg-blue-500/10 text-blue-400 border-blue-500/20`}><FaCrown size={10} /> Master</span>}
-                {user.subscriptionPlan && user.subscriptionPlan !== "Free" && <div className={`${badgeStyle} ${user.subscriptionPlan === "Gladiator" ? "bg-amber-500/10 text-amber-500 border-amber-500/20" : "bg-orange-500/10 text-orange-500 border-orange-500/20"}`}>
+                {user.subscriptionPlan && user.subscriptionPlan !== "Free" && <div className={`${badgeStyle} ${user.subscriptionPlan === "Gladiator" ? "bg-amber-500/10 text-amber-500 border-amber-500/20" : "bg-brand-500/10 text-brand-400 border-brand-500/20"}`}>
                     <FaCrown size={10} /> {user.subscriptionPlan}
                   </div>}
                 {user.role === "user" && user.subscriptionPlan === "Free" && <span className={`${badgeStyle} bg-zinc-800 text-zinc-400 border-zinc-700`}>Scout</span>}
@@ -33,7 +33,7 @@ export default function IdentityCard({
               <div className="grid grid-cols-2 gap-3 mt-6">
                 {isOwnProfile ? <button onClick={() => navigate("/editprofile")} className="flex justify-center items-center gap-2 w-full bg-zinc-800 border border-zinc-700 hover:bg-zinc-700 text-zinc-200 font-semibold rounded-md py-2 px-4 text-xs transition-colors">
                     <FaEdit size={12} /> Edit
-                  </button> : <button onClick={() => toast.success("Followed successfully!")} className="flex justify-center items-center gap-2 w-full bg-orange-500 hover:bg-orange-500 text-zinc-950 font-semibold rounded-md py-2 px-4 text-xs transition-colors ">
+                  </button> : <button onClick={() => toast.success("Followed successfully!")} className="flex justify-center items-center gap-2 w-full bg-brand-500 hover:bg-brand-500 text-zinc-950 font-semibold rounded-md py-2 px-4 text-xs transition-colors ">
                     Follow
                   </button>}
                 <button onClick={handleShareProfile} className="flex justify-center items-center gap-2 w-full bg-zinc-900 border border-zinc-700 hover:bg-zinc-800 text-zinc-300 font-semibold rounded-md py-2 px-4 text-xs transition-colors">

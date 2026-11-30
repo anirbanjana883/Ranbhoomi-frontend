@@ -34,8 +34,8 @@ export function VoteWidget({
 }) {
   const baseBtn = "p-1.5 rounded-md flex items-center justify-center transition-colors duration-200 border";
   const upCls = userVote === 1 ? `${baseBtn} text-emerald-400 bg-emerald-500/10 border-emerald-500/20` : `${baseBtn} text-zinc-500 border-transparent hover:text-emerald-400 hover:bg-zinc-800 hover:border-zinc-700`;
-  const downCls = userVote === -1 ? `${baseBtn} text-orange-400 bg-orange-500/10 border-orange-500/20` : `${baseBtn} text-zinc-500 border-transparent hover:text-orange-400 hover:bg-zinc-800 hover:border-zinc-700`;
-  const scoreCls = score > 0 ? 'text-emerald-400' : score < 0 ? 'text-orange-400' : 'text-zinc-400';
+  const downCls = userVote === -1 ? `${baseBtn} text-brand-400 bg-brand-500/10 border-brand-500/20` : `${baseBtn} text-zinc-500 border-transparent hover:text-brand-400 hover:bg-zinc-800 hover:border-zinc-700`;
+  const scoreCls = score > 0 ? 'text-emerald-400' : score < 0 ? 'text-brand-400' : 'text-zinc-400';
   if (vertical) {
     return <div className="flex flex-col items-center gap-1">
         <button className={upCls} onClick={onUp}> <FaArrowUp size={10} /> </button>
@@ -55,7 +55,7 @@ export function DiffBadge({
   const map = {
     Easy: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
     Medium: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
-    Hard: 'text-orange-400 bg-orange-500/10 border-orange-500/20',
+    Hard: 'text-brand-400 bg-brand-500/10 border-brand-500/20',
     'Super Hard': 'text-purple-400 bg-purple-500/10 border-purple-500/20'
   };
   const themeCls = map[difficulty] || 'text-zinc-400 bg-zinc-800 border-zinc-700';
@@ -72,7 +72,7 @@ export function SectionLabel({
 }
 export function LoadingSpinner() {
   return <div className="flex items-center justify-center h-full w-full py-16">
-      <div className="w-8 h-8 border-2 border-zinc-800 border-t-orange-500 rounded-full animate-spin" />
+      <div className="w-8 h-8 border-2 border-zinc-800 border-t-brand-500 rounded-full animate-spin" />
     </div>;
 }
 export function PostCardSkeleton() {

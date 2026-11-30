@@ -28,7 +28,7 @@ export default function ContestForm({
             Host your own arena. Premium features enabled.
           </p>
 
-          <form onSubmit={handleSubmit} className="bg-zinc-950 border border-orange-800/60 rounded-xl p-6 ">
+          <form onSubmit={handleSubmit} className="bg-zinc-950 border border-brand-800/60 rounded-xl p-6 ">
             
             <ContestInput id="title" label="Contest Name" value={formData.title} onChange={handleInputChange} required placeholder="e.g. Saturday Night Code" />
             <ContestTextarea id="description" label="Rules / Description" value={formData.description} onChange={handleInputChange} required placeholder="Describe the rules..." />
@@ -68,12 +68,12 @@ export default function ContestForm({
             </div>
 
             
-            <div className="border-t border-orange-900/50 pt-6 mt-2">
+            <div className="border-t border-brand-900/50 pt-6 mt-2">
               {loadingProblems ? <LoadingSpinner /> : <ProblemSelector allProblems={allProblems} selectedProblems={selectedProblems} onAdd={handleAddProblem} onRemove={handleRemoveProblem} />}
             </div>
 
             
-            <div className="mt-8 pt-6 border-t border-orange-900/50">
+            <div className="mt-8 pt-6 border-t border-brand-900/50">
               <button type="submit" disabled={loading || loadingProblems} className={buttonStyle}>
                 {loading ? "Creating Arena..." : <>
                     <FaSave className="inline mr-2" /> Create & Get Code

@@ -11,7 +11,7 @@ export default function App() {
     pathname
   } = useLocation();
   const workspace = /^\/problem\//.test(pathname) || /^\/contest\/[^/]+\/problem\//.test(pathname) || /^\/interview\/.+/.test(pathname);
-  return <div className="min-h-dvh bg-zinc-950 text-zinc-200">
+  return <div className="app-shell min-h-dvh bg-zinc-950 text-zinc-200">
       <a href="#main-content" className="skip-link">Skip to content</a>
       {!workspace && <Navigation />}
       <Notifications />

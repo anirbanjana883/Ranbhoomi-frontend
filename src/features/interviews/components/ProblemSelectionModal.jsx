@@ -46,7 +46,7 @@ function ProblemSelectionModal({
       All: `${basePillStyle} bg-zinc-200 border-zinc-300 text-zinc-900 `,
       Easy: `${basePillStyle} bg-emerald-500/10 border-emerald-500/30 text-emerald-400`,
       Medium: `${basePillStyle} bg-amber-500/10 border-amber-500/30 text-amber-400`,
-      Hard: `${basePillStyle} bg-orange-500/10 border-orange-500/30 text-orange-400`,
+      Hard: `${basePillStyle} bg-brand-500/10 border-brand-500/30 text-brand-400`,
       "Super Hard": `${basePillStyle} bg-purple-500/10 border-purple-500/30 text-purple-400`
     }[d] ?? "";
   };
@@ -58,7 +58,7 @@ function ProblemSelectionModal({
       case 'medium':
         return <span className={`${badgeStyle} bg-amber-500/10 text-amber-400 border-amber-500/20`}>Medium</span>;
       case 'hard':
-        return <span className={`${badgeStyle} bg-orange-500/10 text-orange-400 border-orange-500/20`}>Hard</span>;
+        return <span className={`${badgeStyle} bg-brand-500/10 text-brand-400 border-brand-500/20`}>Hard</span>;
       default:
         return <span className={`${badgeStyle} bg-zinc-800 text-zinc-400 border-zinc-700`}>{difficulty || 'Unknown'}</span>;
     }
@@ -92,7 +92,7 @@ function ProblemSelectionModal({
             
             <div className="relative">
               <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-sm" />
-              <input type="text" placeholder="Search problems by title..." value={search} onChange={e => setSearch(e.target.value)} className="w-full pl-10 pr-4 py-2.5 bg-zinc-950 text-zinc-200 border border-zinc-800 rounded-lg text-sm focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/50 placeholder:text-zinc-600 transition-all " />
+              <input type="text" placeholder="Search problems by title..." value={search} onChange={e => setSearch(e.target.value)} className="w-full pl-10 pr-4 py-2.5 bg-zinc-950 text-zinc-200 border border-zinc-800 rounded-lg text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50 placeholder:text-zinc-600 transition-all " />
             </div>
           </div>
         </div>
@@ -100,7 +100,7 @@ function ProblemSelectionModal({
         
         <div className="flex-grow p-4 overflow-y-auto custom-scrollbar bg-zinc-950/30">
           {loading ? <div className="flex flex-col items-center justify-center h-full space-y-3">
-              <div className="w-8 h-8 border-4 border-zinc-800 border-t-orange-600 rounded-full animate-spin"></div>
+              <div className="w-8 h-8 border-4 border-zinc-800 border-t-brand-600 rounded-full animate-spin"></div>
               <p className="text-zinc-500 text-sm font-medium">Loading problem repository...</p>
             </div> : filteredProblems.length === 0 ? <div className="flex flex-col items-center justify-center h-full text-zinc-500 text-sm space-y-2">
               <FaSearch size={24} className="text-zinc-700" />

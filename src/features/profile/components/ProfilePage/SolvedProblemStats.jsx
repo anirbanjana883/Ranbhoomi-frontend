@@ -47,8 +47,8 @@ export default function SolvedProblemStats({
         }, {
           label: 'Hard',
           count: stats.hard,
-          color: 'text-orange-400',
-          bg: 'bg-orange-500'
+          color: 'text-brand-400',
+          bg: 'bg-brand-500'
         }, {
           label: 'Super',
           count: stats.superHard,

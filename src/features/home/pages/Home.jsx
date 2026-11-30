@@ -1,12 +1,42 @@
-import Hero from '../components/Hero';
-import LearningPaths from '../components/LearningPaths';
-import HomeFooter from '../components/HomeFooter';
+import { Link } from 'react-router-dom';
+import { FiArrowUpRight, FiArrowRight, FiCheck, FiZap, FiCode, FiUsers } from 'react-icons/fi';
+import BrandLogo from '../../../shared/ui/BrandLogo';
+import WorkspacePreview from '../components/WorkspacePreview';
+import { plans } from '../../premium/data/plans';
+import '../marketing.css';
+const features = [
+  { icon: FiCode, title: 'Find your flow.', text: 'Go from “I have no idea” to “accepted.” Practice problems, test your approach, and understand what makes a solution work.', link: '/practice', action: 'Explore practice', style: 'practice' },
+  { icon: FiZap, title: 'A little rivalry. A lot of growth.', text: 'Put your skills on the clock. Enter public contests, climb the rankings, and give your next personal best some competition.', link: '/contests', action: 'Enter the arena', style: 'compete' },
+  { icon: FiUsers, title: 'Walk into your next interview ready.', text: 'Practice with a peer in a shared coding workspace. Talk through your thinking with video and sketch ideas on the whiteboard.', link: '/interview', action: 'Explore mock interviews', style: 'interview' },
+];
+const faqs = [
+  ['I’m new to coding. Is this for me?', 'Yes. Start with a roadmap and work through foundational problems at your own pace. Build confidence in practice before entering a timed contest.'],
+  ['Can I start for free?', 'Yes. Scout includes practice problems, public contests, structured roadmaps, community discussions, and 3 AI requests per day.'],
+  ['How do mock interviews work?', 'Create or join a room with a peer. Collaborate in the coding workspace, use video, and switch to a whiteboard for system design. Interview allowances depend on your plan.'],
+  ['Can I compete with my friends?', 'You can participate in public contests together. Gladiator also lets you host private contests for your own group.'],
+  ['What do paid plans add?', 'Warrior adds premium and company-tagged practice, expanded AI access, and 5 mock interviews per month. Gladiator adds private contests, a higher AI allowance, and 100 mock interviews per month.'],
+];
 export default function Home() {
-  return <>
-    <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-      <Hero />
-      <LearningPaths />
-    </div>
-    <HomeFooter />
-  </>;
+  return <div className="marketing">
+    <section className="hero-section marketing-wrap">
+      <div className="hero-copy"><span className="eyebrow"><span className="status-dot" /> YOUR NEXT LEVEL STARTS HERE</span>
+        <h1>Less scrolling.<br />More <span className="hero-highlight">solving.<svg viewBox="0 0 400 20" aria-hidden="true"><path d="M3 13 Q180 -5 395 10 M55 19 Q230 2 355 15" /></svg></span></h1>
+        <p className="hero-description">Turn your coding potential into your next big win. Practice, compete, and prep for interviews — with a community that gets the grind.</p>
+        <div className="hero-actions"><Link className="marketing-button primary" to="/signup">Find your next level <FiArrowUpRight /></Link><a className="marketing-button secondary" href="#playground">Take a look around <FiArrowRight /></a></div>
+        <div className="hero-note"><span className="mini-avatars" aria-hidden="true"><i>↗</i><i>⌘</i><i>∞</i></span><span>For the curious. The ambitious.<br /><strong>The “let me try one more time” people.</strong></span></div>
+      </div>
+      <div className="hero-art" aria-label="Decorative coding arena illustration"><div className="art-grid" /><div className="orbit orbit-one" /><div className="orbit orbit-two" /><span className="art-label">THE ARENA IS YOURS</span><div className="code-sculpture" aria-hidden="true"><span>&lt;</span><span>/</span><span>&gt;</span></div><div className="art-chip chip-top">⌘ &nbsp; BUILT DIFFERENT.</div><div className="art-chip chip-bottom"><span className="status-dot" /> mindset = &quot;keep going&quot;</div><div className="art-star" aria-hidden="true">✳</div><span className="art-coordinate">PRACTICE → PROGRESS → REPEAT</span></div>
+    </section>
+    <div className="manifesto-strip"><span>WRITE CODE.</span><span aria-hidden="true">✳</span><span>BREAK LIMITS.</span><span aria-hidden="true">✳</span><span>RUN IT BACK.</span><span aria-hidden="true">✳</span><span>LEVEL UP.</span></div>
+    <section className="marketing-wrap marketing-section" id="explore"><div className="section-heading"><div><span className="eyebrow">ONE PLATFORM. YOUR WHOLE JOURNEY.</span><h2>Big ambitions.<br />Meet your toolkit.</h2></div><p>Your next problem, contest, and breakthrough. All in one place, built to keep you moving.</p></div>
+      <div className="feature-grid">{features.map(({ icon: Icon, ...feature }, index) => <article className={`feature-card ${feature.style}`} key={feature.style}><div className="feature-top"><Icon /><span>0{index + 1} /</span></div><div className={`feature-visual visual-${feature.style}`} aria-hidden="true">{index === 0 ? <><span>const effort = true;</span><span>while (effort) grow();</span><b>✓ One solution closer.</b></> : index === 1 ? <div className="podium"><span>02</span><span>01 <FiZap /></span><span>03</span></div> : <div className="peer-tiles"><span>YOU<b>⌘</b></span><span>YOUR PEER<b>↗</b></span></div>}</div><h3>{feature.title}</h3><p>{feature.text}</p><Link to={feature.link}>{feature.action}<FiArrowUpRight /></Link></article>)}</div>
+    </section>
+    <section className="playground-section" id="playground"><div className="marketing-wrap playground-grid"><div><span className="eyebrow">LESS FRICTION. MORE FOCUS.</span><h2>Your zone.<br />Zero distractions.</h2><p>A workspace that keeps up with your thinking. Write your solution, work through test cases, and improve without losing your flow.</p><ul className="benefit-list"><li><FiCheck /> Multiple coding languages</li><li><FiCheck /> Test cases and submission feedback</li><li><FiCheck /> AI assistance when you need a nudge</li></ul><Link to="/practice" className="text-link">Make your first move <FiArrowUpRight /></Link></div><div className="product-preview"><div className="preview-caption"><span className="status-dot" /> EXPLORE THE WORKSPACE <span>INTERACTIVE PREVIEW</span></div><WorkspacePreview /></div></div></section>
+    <section className="marketing-wrap marketing-section" id="journey"><div className="section-heading"><div><span className="eyebrow">DIRECTION &gt; RANDOM GRINDING</span><h2>You bring the ambition.<br />We bring the route.</h2></div><Link to="/roadmaps" className="marketing-button secondary">Find your roadmap <FiArrowUpRight /></Link></div><div className="journey-grid">{[['Pick your path', 'Follow a structured roadmap. Know what to learn next, without the guesswork.'], ['Build your rhythm', 'Work through problems, save notes, and turn small wins into a practice habit.'], ['Put it to the test', 'Take on a contest or mock interview. See how far your practice has taken you.']].map(([title, text], index) => <article key={title}><div className="journey-line"><span>0{index + 1}</span><FiArrowUpRight /></div><h3>{title}</h3><p>{text}</p></article>)}</div></section>
+    <section className="marketing-wrap"><div className="community-banner"><div><span className="eyebrow">SOLO PRACTICE. SHARED ENERGY.</span><h2>Find your people.<br />Build your momentum.</h2><p>Swap approaches. Ask the question. Share the breakthrough.<br />There’s a whole community on the same journey.</p><Link to="/community" className="marketing-button primary">Meet the community <FiArrowUpRight /></Link></div><div className="community-art" aria-hidden="true"><span>&lt;/&gt;</span><span>→</span><span>{'{ }'}</span><span>✳</span><span>YOU</span><span>⌘</span></div></div></section>
+    <section className="marketing-wrap marketing-section" id="plans"><div className="center-heading"><span className="eyebrow">YOUR PACE. YOUR PLAN.</span><h2>Start curious. Go all in.</h2><p>Build your foundation for free. Upgrade when you’re ready for more.</p></div><div className="pricing-grid">{plans.map(plan => <article className={`pricing-card ${plan.featured ? 'featured' : ''}`} key={plan.key}>{plan.featured && <span className="plan-ribbon">FOR YOUR NEXT BIG MOVE</span>}<span className="plan-name">{plan.key}</span><p>{plan.description}</p><div className="plan-price">₹{plan.price}<span>{plan.price ? '/ 30 days' : '/ forever'}</span></div><Link to={plan.price ? '/premium' : '/signup'} className={`marketing-button ${plan.featured ? 'primary' : 'secondary'}`}>{plan.price ? `Explore ${plan.key}` : 'Start for free'}<FiArrowUpRight /></Link><ul>{plan.features.map(feature => <li key={feature}><FiCheck />{feature}</li>)}</ul></article>)}</div><p className="pricing-note">Paid plan details and final payment terms are available at checkout.</p></section>
+    <section className="marketing-wrap faq-section" id="faq"><div><span className="eyebrow">GOOD QUESTIONS.</span><h2>Before you<br />jump in.</h2><p>A few things you might be wondering.</p></div><div className="faq-list">{faqs.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section>
+    <section className="final-cta marketing-wrap"><span className="eyebrow">YOUR FUTURE SELF WILL THANK YOU.</span><h2>Don’t just watch<br />the next wave.<span> Be it.</span></h2><Link to="/signup" className="marketing-button primary">Let’s build your next chapter <FiArrowUpRight /></Link><p>Start free. Stay curious. Keep shipping.</p><span className="cta-star" aria-hidden="true">✳</span></section>
+    <footer className="marketing-footer marketing-wrap"><div className="footer-top"><div><BrandLogo className="footer-brand" /><p>Your potential. Your playground.</p></div><nav aria-label="Footer navigation"><Link to="/practice">Practice</Link><Link to="/contests">Contests</Link><Link to="/roadmaps">Roadmaps</Link><Link to="/interview">Interviews</Link><Link to="/community">Community</Link><Link to="/premium">Plans</Link></nav></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Ranbhoomi. Keep moving forward.</span><a href="#main-content">Back to top ↑</a><span>MADE FOR YOUR NEXT LEVEL.</span></div></footer>
+  </div>;
 }

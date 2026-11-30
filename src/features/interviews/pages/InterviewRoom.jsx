@@ -41,7 +41,7 @@ function InterviewRoom() {
   } = useInterviewRoomState();
   if (loading) {
     return <div className="flex flex-col items-center justify-center min-h-screen bg-zinc-950 space-y-4 font-sans">
-        <div className="w-12 h-12 border-4 border-zinc-800 border-t-orange-600 rounded-full animate-spin"></div>
+        <div className="w-12 h-12 border-4 border-zinc-800 border-t-brand-600 rounded-full animate-spin"></div>
         <p className="text-zinc-400 text-sm font-medium">
           Preparing Workspace...
         </p>
@@ -59,7 +59,7 @@ function InterviewRoom() {
             <h1 className="text-2xl font-bold text-zinc-100 tracking-tight mb-2">
               Interview Lobby
             </h1>
-            {role === "interviewer" ? <button onClick={() => setIsModalOpen(true)} className="mt-4 flex items-center gap-2 px-5 py-2.5 bg-orange-500 text-zinc-950 font-semibold rounded-md hover:bg-orange-500 transition-colors  text-sm">
+            {role === "interviewer" ? <button onClick={() => setIsModalOpen(true)} className="mt-4 flex items-center gap-2 px-5 py-2.5 bg-brand-500 text-zinc-950 font-semibold rounded-md hover:bg-brand-500 transition-colors  text-sm">
                 <FaPlus size={12} /> Select First Problem
               </button> : <p className="text-zinc-500 italic text-sm animate-pulse mt-4">
                 Waiting for interviewer to select a problem...

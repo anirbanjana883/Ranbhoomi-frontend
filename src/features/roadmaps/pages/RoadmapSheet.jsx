@@ -33,7 +33,7 @@ export default function RoadmapSheet() {
     return <div className="flex flex-col items-center justify-center h-screen bg-zinc-950 gap-4">
         <div className="relative w-12 h-12">
           <div className="w-12 h-12 border-2 border-zinc-800 rounded-full absolute" />
-          <div className="w-12 h-12 border-2 border-t-orange-600 rounded-full animate-spin absolute" />
+          <div className="w-12 h-12 border-2 border-t-brand-600 rounded-full animate-spin absolute" />
         </div>
         <p className="text-zinc-600 text-xs tracking-wide uppercase font-mono animate-pulse">
           Loading matrix…

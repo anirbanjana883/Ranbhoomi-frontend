@@ -1,7 +1,7 @@
 export const GLOBAL_STYLES = `
   .highlight-row { animation: highlightPulse 2s ease-out; }
   @keyframes highlightPulse {
-    0%,20% { background-color: rgba(234,88,12,0.15); }
+    0%,20% { background-color: rgba(220,53,69,0.15); }
     100%   { background-color: transparent; }
   }
   .topic-enter { animation: topicSlide 0.18s ease-out; }

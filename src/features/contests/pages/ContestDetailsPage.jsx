@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 import { serverUrl } from "../../../api/axios.js";
 import { FaArrowLeft, FaLock, FaTimes } from 'react-icons/fa';
 const LoadingSpinner = () => <div className="flex items-center justify-center h-screen bg-zinc-950">
-    <div className="w-12 h-12 border-4 border-zinc-800 border-t-orange-600 rounded-full animate-spin"></div>
+    <div className="w-12 h-12 border-4 border-zinc-800 border-t-brand-600 rounded-full animate-spin"></div>
   </div>;
 const DifficultyBadge = ({
   difficulty
@@ -14,8 +14,8 @@ const DifficultyBadge = ({
   const map = {
     Easy: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
     Medium: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
-    Hard: 'text-orange-400 bg-orange-500/10 border-orange-500/20',
-    'Super Hard': 'text-orange-400 bg-orange-500/10 border-orange-500/20'
+    Hard: 'text-brand-400 bg-brand-500/10 border-brand-500/20',
+    'Super Hard': 'text-brand-400 bg-brand-500/10 border-brand-500/20'
   };
   return <span className={`inline-block px-2.5 py-0.5 rounded border text-xs uppercase tracking-wide font-bold ${map[difficulty] ?? 'text-zinc-400 bg-zinc-800 border-zinc-700'}`}>
       {difficulty}
@@ -56,11 +56,11 @@ const JoinPrivateModal = ({
         </p>
         <div className="mb-6">
           <label className="block text-xs uppercase tracking-wide font-bold text-zinc-500 mb-2">Invite Code</label>
-          <input type="text" placeholder="ENTER-CODE" className="w-full bg-zinc-950 text-zinc-100 border border-zinc-800 rounded-md p-3 text-sm font-mono tracking-wide focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 placeholder:text-zinc-700 uppercase text-center transition-colors" value={code} onChange={e => setCode(e.target.value.toUpperCase())} />
+          <input type="text" placeholder="ENTER-CODE" className="w-full bg-zinc-950 text-zinc-100 border border-zinc-800 rounded-md p-3 text-sm font-mono tracking-wide focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 placeholder:text-zinc-700 uppercase text-center transition-colors" value={code} onChange={e => setCode(e.target.value.toUpperCase())} />
         </div>
         <div className="flex gap-3">
           <button onClick={onClose} className="flex-1 py-2.5 rounded-md border border-zinc-700 bg-zinc-800 text-zinc-300 hover:bg-zinc-700 hover:text-white font-medium transition-colors text-sm">Cancel</button>
-          <button onClick={() => onJoin(code)} disabled={!code.trim()} className="flex-1 py-2.5 rounded-md bg-orange-500 text-zinc-950 font-semibold hover:bg-orange-500 transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed ">Unlock & Join</button>
+          <button onClick={() => onJoin(code)} disabled={!code.trim()} className="flex-1 py-2.5 rounded-md bg-brand-500 text-zinc-950 font-semibold hover:bg-brand-500 transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed ">Unlock & Join</button>
         </div>
       </div>
     </div>;
@@ -148,7 +148,7 @@ export default function ContestDetailsPage() {
   });
   const needsBlurOverlay = !contest.isRegistered && contestStatus !== 'past';
   const hideDetailsForHype = contest.isRegistered && contestStatus === 'upcoming';
-  return <div className="h-screen flex flex-col bg-zinc-950 text-zinc-300 font-sans selection:bg-orange-500/30 overflow-hidden">
+  return <div className="h-screen flex flex-col bg-zinc-950 text-zinc-300 font-sans selection:bg-brand-500/30 overflow-hidden">
       
       <JoinPrivateModal isOpen={showJoinModal} onClose={() => setShowJoinModal(false)} onJoin={code => handleRegistrationRequest({
       inviteCode: code

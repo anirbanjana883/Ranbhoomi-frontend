@@ -7,7 +7,7 @@ import { serverUrl } from "../../../api/axios.js";
 import { unwrapList } from '../../problems/services/problemContracts';
 import { FaArrowLeft, FaTrashAlt, FaSearch } from 'react-icons/fa';
 const LoadingSpinner = () => <div className="flex items-center justify-center min-h-screen bg-zinc-950">
-        <div className="w-20 h-20 border-8 border-t-transparent border-orange-600 rounded-full animate-spin "></div>
+        <div className="w-20 h-20 border-8 border-t-transparent border-brand-600 rounded-full animate-spin "></div>
     </div>;
 const ContestInput = ({
   id,
@@ -20,7 +20,7 @@ const ContestInput = ({
   placeholder = ""
 }) => <div className="w-full mb-5">
         <label htmlFor={id} className="block text-sm font-medium text-zinc-300 mb-1.5"> {label} </label>
-        <input type={type} id={id} name={name || id} value={value} onChange={onChange} required={required} placeholder={placeholder} className={`w-full p-2.5 bg-zinc-950/60 text-white rounded-md border border-orange-600/30 focus:outline-none focus:border-orange-500/80  transition-all duration-300 text-sm ${type === 'date' ? "text-zinc-300" : ''}`} />
+        <input type={type} id={id} name={name || id} value={value} onChange={onChange} required={required} placeholder={placeholder} className={`w-full p-2.5 bg-zinc-950/60 text-white rounded-md border border-brand-600/30 focus:outline-none focus:border-brand-500/80  transition-all duration-300 text-sm ${type === 'date' ? "text-zinc-300" : ''}`} />
     </div>;
 const ContestTextarea = ({
   id,
@@ -33,7 +33,7 @@ const ContestTextarea = ({
   placeholder = ""
 }) => <div className="w-full mb-5">
         <label htmlFor={id} className="block text-sm font-medium text-zinc-300 mb-1.5"> {label} </label>
-        <textarea id={id} name={name || id} value={value} onChange={onChange} required={required} placeholder={placeholder} rows={rows} className="w-full p-2.5 bg-zinc-950/60 text-white rounded-md border border-orange-600/30 focus:outline-none focus:border-orange-500/80  transition-all duration-300 text-sm resize-y font-mono" />
+        <textarea id={id} name={name || id} value={value} onChange={onChange} required={required} placeholder={placeholder} rows={rows} className="w-full p-2.5 bg-zinc-950/60 text-white rounded-md border border-brand-600/30 focus:outline-none focus:border-brand-500/80  transition-all duration-300 text-sm resize-y font-mono" />
      </div>;
 const ContestSelect = ({
   id,
@@ -45,7 +45,7 @@ const ContestSelect = ({
   required = false
 }) => <div className="w-full mb-5">
         <label htmlFor={id} className="block text-sm font-medium text-zinc-300 mb-1.5"> {label} </label>
-        <select id={id} name={name || id} value={value} onChange={onChange} required={required} className="w-full p-2.5 bg-zinc-950/60 text-white rounded-md border border-orange-600/30 focus:outline-none focus:border-orange-500/80  transition-all duration-300 text-sm">
+        <select id={id} name={name || id} value={value} onChange={onChange} required={required} className="w-full p-2.5 bg-zinc-950/60 text-white rounded-md border border-brand-600/30 focus:outline-none focus:border-brand-500/80  transition-all duration-300 text-sm">
             {children}
         </select>
     </div>;
@@ -62,15 +62,15 @@ const ProblemSelector = ({
             <label htmlFor="problem-search" className="block text-sm font-medium text-zinc-300 mb-1.5"> Select Problems </label>
             <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><FaSearch className="text-zinc-500" size={12} /></div>
-                <input type="text" id="problem-search" placeholder="Search problems..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} onFocus={() => setShowDropdown(true)} onBlur={() => setTimeout(() => setShowDropdown(false), 200)} className="w-full p-2.5 pl-9 bg-zinc-950/60 text-white rounded-md border border-orange-600/30 focus:outline-none focus:border-orange-500/80  transition-all duration-300 text-sm" />
-                {showDropdown && <div className="absolute z-10 w-full mt-1 bg-zinc-950 border border-orange-700/60 rounded-lg  max-h-60 overflow-y-auto z-50">
+                <input type="text" id="problem-search" placeholder="Search problems..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} onFocus={() => setShowDropdown(true)} onBlur={() => setTimeout(() => setShowDropdown(false), 200)} className="w-full p-2.5 pl-9 bg-zinc-950/60 text-white rounded-md border border-brand-600/30 focus:outline-none focus:border-brand-500/80  transition-all duration-300 text-sm" />
+                {showDropdown && <div className="absolute z-10 w-full mt-1 bg-zinc-950 border border-brand-700/60 rounded-lg  max-h-60 overflow-y-auto z-50">
                         {filteredProblems.length > 0 ? filteredProblems.map(prob => <button type="button" key={prob._id} onClick={() => {
           onAdd(prob);
           setSearchTerm('');
           setShowDropdown(false);
-        }} className="w-full text-left px-4 py-2 text-sm text-zinc-300 hover:bg-orange-900/50 hover:text-orange-300 flex justify-between">
+        }} className="w-full text-left px-4 py-2 text-sm text-zinc-300 hover:bg-brand-900/50 hover:text-brand-300 flex justify-between">
                                     <span>{prob.title}</span>
-                                    <span className={`text-xs ${prob.difficulty === 'Easy' ? 'text-green-400' : prob.difficulty === 'Medium' ? 'text-yellow-400' : 'text-orange-400'}`}>
+                                    <span className={`text-xs ${prob.difficulty === 'Easy' ? 'text-green-400' : prob.difficulty === 'Medium' ? 'text-yellow-400' : 'text-brand-400'}`}>
                                         {prob.difficulty}
                                     </span>
                                 </button>) : <div className="px-4 py-2 text-sm text-zinc-500 italic">No matching problems found.</div>}
@@ -79,7 +79,7 @@ const ProblemSelector = ({
             <div className="mt-3 space-y-2">
                 {selectedProblems.map((prob, index) => <div key={prob._id} className="flex items-center justify-between p-2 bg-zinc-950/50 border border-zinc-700/50 rounded-md">
                         <span className="text-sm text-white">{index + 1}. {prob.title}</span>
-                        <button type="button" onClick={() => onRemove(prob._id)} className="text-orange-500 hover:text-orange-400" title="Remove"><FaTrashAlt /></button>
+                        <button type="button" onClick={() => onRemove(prob._id)} className="text-brand-400 hover:text-brand-400" title="Remove"><FaTrashAlt /></button>
                     </div>)}
             </div>
         </div>;
@@ -204,12 +204,12 @@ function EditPrivateContest() {
       setSaving(false);
     }
   };
-  const cardStyle = `bg-zinc-950 border border-orange-700/60 rounded-xl p-6 sm:p-8  mb-6`;
-  const buttonStyle = `w-full bg-orange-500 text-zinc-950 font-bold rounded-lg py-3  hover:bg-orange-700 transition-all hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed`;
+  const cardStyle = `bg-zinc-950 border border-brand-700/60 rounded-xl p-6 sm:p-8  mb-6`;
+  const buttonStyle = `w-full bg-brand-500 text-zinc-950 font-bold rounded-lg py-3  hover:bg-brand-700 transition-all hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed`;
   if (loading) return <LoadingSpinner />;
   return <>
             
-            <button onClick={() => navigate('/contests')} className="fixed top-24 left-4 z-40 text-orange-500 font-bold bg-zinc-950/80 px-4 py-2 rounded-full border border-orange-600/50 hover:text-orange-400 flex items-center gap-2 ">
+            <button onClick={() => navigate('/contests')} className="fixed top-24 left-4 z-40 text-brand-400 font-bold bg-zinc-950/80 px-4 py-2 rounded-full border border-brand-600/50 hover:text-brand-400 flex items-center gap-2 ">
                 <FaArrowLeft /> <span className="hidden sm:inline">Back</span>
             </button>
 

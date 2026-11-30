@@ -15,7 +15,7 @@ export default function SheetHeader({
         <div className="w-px h-5 bg-zinc-800 shrink-0 hidden sm:block" />
 
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-1 h-5 bg-orange-500 rounded-full shrink-0" />
+          <div className="w-1 h-5 bg-brand-500 rounded-full shrink-0" />
           <h1 className="text-base font-bold text-zinc-100 tracking-tight truncate">
             {title || 'Curriculum Matrix'}
           </h1>
@@ -23,9 +23,9 @@ export default function SheetHeader({
       </div>
 
       <div className="flex items-center gap-2 shrink-0">
-        <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-md bg-orange-600/10 border border-orange-500/20">
-          <FaFire size={11} className="text-orange-500" />
-          <span className="text-xs font-bold text-orange-400 font-mono">
+        <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-md bg-brand-600/10 border border-brand-500/20">
+          <FaFire size={11} className="text-brand-400" />
+          <span className="text-xs font-bold text-brand-400 font-mono">
             {totalSolved}/{totalQuestions}
           </span>
         </div>

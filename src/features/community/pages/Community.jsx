@@ -37,7 +37,7 @@ export default function Community() {
       <style>{COMMUNITY_STYLES}</style>
 
       
-      <div className="h-screen flex flex-col bg-zinc-950 text-zinc-300 font-sans overflow-hidden selection:bg-orange-500/30">
+      <div className="h-screen flex flex-col bg-zinc-950 text-zinc-300 font-sans overflow-hidden selection:bg-brand-500/30">
 
         
         <header className="shrink-0 h-16 px-4 sm:px-6 lg:px-8 bg-zinc-950 border-b border-zinc-800 z-20 flex items-center justify-between">
@@ -51,7 +51,7 @@ export default function Community() {
               <h1 className="text-sm sm:text-base font-bold text-zinc-100 tracking-tight leading-none truncate">
                 Ranbhoomi War Room
               </h1>
-              <p className="text-xs uppercase tracking-wide font-bold text-orange-500 leading-none mt-1.5 hidden sm:block font-mono">
+              <p className="text-xs uppercase tracking-wide font-bold text-brand-400 leading-none mt-1.5 hidden sm:block font-mono">
                 Community · Discussions · Strategies
               </p>
             </div>
@@ -60,14 +60,14 @@ export default function Community() {
           <div className="flex items-center gap-3 shrink-0">
             
             <form onSubmit={handleSearch} className="relative hidden md:block group">
-              <FaSearch size={12} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 group-focus-within:text-orange-500 transition-colors" />
-              <input value={searchInput} onChange={e => setSearchInput(e.target.value)} placeholder="Search discussions..." className="bg-zinc-900 border border-zinc-800 text-zinc-200 text-xs rounded-md pl-8 pr-8 py-2 w-56 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all placeholder:text-zinc-600" />
-              {appliedSearch && <button type="button" onClick={clearSearch} className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-orange-400 transition-colors">
+              <FaSearch size={12} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 group-focus-within:text-brand-400 transition-colors" />
+              <input value={searchInput} onChange={e => setSearchInput(e.target.value)} placeholder="Search discussions..." className="bg-zinc-900 border border-zinc-800 text-zinc-200 text-xs rounded-md pl-8 pr-8 py-2 w-56 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all placeholder:text-zinc-600" />
+              {appliedSearch && <button type="button" onClick={clearSearch} className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-brand-400 transition-colors">
                   <FaTimes size={10} />
                 </button>}
             </form>
 
-            <button onClick={openNewPost} className="flex items-center gap-2 px-4 py-2 bg-orange-500 hover:bg-orange-500 text-zinc-950 font-mono text-xs font-bold rounded-md transition-colors">
+            <button onClick={openNewPost} className="flex items-center gap-2 px-4 py-2 bg-brand-500 hover:bg-brand-500 text-zinc-950 font-mono text-xs font-bold rounded-md transition-colors">
               <FaEdit size={12} /> <span className="hidden sm:inline">New Post</span>
             </button>
           </div>
@@ -86,7 +86,7 @@ export default function Community() {
           
           <form onSubmit={handleSearch} className="flex md:hidden relative w-full max-w-[200px] ml-4">
             <FaSearch size={12} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
-            <input value={searchInput} onChange={e => setSearchInput(e.target.value)} placeholder="Search..." className="w-full bg-zinc-900 border border-zinc-800 text-zinc-200 text-xs rounded-md pl-8 pr-3 py-2 focus:outline-none focus:border-orange-500 transition-colors" />
+            <input value={searchInput} onChange={e => setSearchInput(e.target.value)} placeholder="Search..." className="w-full bg-zinc-900 border border-zinc-800 text-zinc-200 text-xs rounded-md pl-8 pr-3 py-2 focus:outline-none focus:border-brand-500 transition-colors" />
           </form>
         </div>
 
@@ -94,7 +94,7 @@ export default function Community() {
         <CommunityFeed isSearchMode={isSearchMode} appliedSearch={appliedSearch} clearSearch={clearSearch} loading={loading} posts={posts} EmptyState={EmptyState} openNewPost={openNewPost} userData={userData} setSelectedPost={setSelectedPost} handleVote={handleVote} handleDeletePost={handleDeletePost} canLoadMore={canLoadMore} handleLoadMore={handleLoadMore} loadingMore={loadingMore} CommunitySidebar={CommunitySidebar} />
 
         
-        <button onClick={openNewPost} className="sm:hidden fixed bottom-6 right-5 w-14 h-14 bg-orange-500 hover:bg-orange-500 rounded-full flex items-center justify-center text-zinc-950  transition-transform active:scale-95 z-30">
+        <button onClick={openNewPost} className="sm:hidden fixed bottom-6 right-5 w-14 h-14 bg-brand-500 hover:bg-brand-500 rounded-full flex items-center justify-center text-zinc-950  transition-transform active:scale-95 z-30">
           <FaPlus size={20} />
         </button>
       </div>

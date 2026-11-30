@@ -88,7 +88,7 @@ export default function RoadmapHeader({
                 <button type="button" onClick={closeModal} className="flex-1 py-2.5 rounded-xl text-sm font-semibold text-zinc-400 bg-zinc-800 hover:bg-zinc-700 hover:text-white transition-colors">
                   Cancel
                 </button>
-                <button type="submit" className="flex-1 py-2.5 rounded-xl text-sm font-bold text-zinc-950 bg-orange-500 hover:bg-orange-500 transition-colors">
+                <button type="submit" className="flex-1 py-2.5 rounded-xl text-sm font-bold text-zinc-950 bg-brand-500 hover:bg-brand-500 transition-colors">
                   {modal.mode === 'add' ? 'Create' : 'Save Changes'}
                 </button>
               </div>

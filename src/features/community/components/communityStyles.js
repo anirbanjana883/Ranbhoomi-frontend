@@ -35,6 +35,6 @@ export const COMMUNITY_STYLES = `
 export const DIFFICULTY_MAP = {
   Easy: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
   Medium: 'text-amber-400   bg-amber-500/10   border-amber-500/20',
-  Hard: 'text-orange-400     bg-orange-500/10     border-orange-500/20',
+  Hard: 'text-brand-400     bg-brand-500/10     border-brand-500/20',
   'Super Hard': 'text-purple-400  bg-purple-500/10  border-purple-500/20'
 };

@@ -23,11 +23,11 @@ export default function Login() {
     }} className="space-y-4">
       <TextField id="email" label="Email address" type="email" autoComplete="email" placeholder="you@example.com" required value={email} onChange={event => setEmail(event.target.value)} disabled={busy} />
       <PasswordField autoComplete="current-password" required value={password} onChange={event => setPassword(event.target.value)} disabled={busy} />
-      <div className="text-right"><Link to="/forget" className="text-xs text-orange-300 hover:underline">Forgot password?</Link></div>
+      <div className="text-right"><Link to="/forget" className="text-xs text-brand-300 hover:underline">Forgot password?</Link></div>
       {error && <p role="alert" className="rounded-md border border-red-400/30 bg-red-400/10 p-3 text-sm text-red-300">{error}</p>}
       <SubmitButton busy={busy}>Sign in</SubmitButton>
     </form>
     <GoogleSignIn onClick={google} busy={busy} />
-    <p className="mt-6 text-center text-sm text-zinc-400">New here? <Link to="/signup" className="font-medium text-orange-300 hover:underline">Create an account</Link></p>
+    <p className="mt-6 text-center text-sm text-zinc-400">New here? <Link to="/signup" className="font-medium text-brand-300 hover:underline">Create an account</Link></p>
   </AuthLayout>;
 }

@@ -19,7 +19,7 @@ export default function MainContent({
             </p>
           </div>
           
-          <Link to="/admin/contests/create" className="sm:hidden flex items-center justify-center gap-2 px-4 py-2.5 bg-orange-500 hover:bg-orange-500 text-zinc-950 text-sm font-semibold rounded-xl transition-colors">
+          <Link to="/admin/contests/create" className="sm:hidden flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-500 hover:bg-brand-500 text-zinc-950 text-sm font-semibold rounded-xl transition-colors">
             <FaPlus size={11} /> Create Contest
           </Link>
         </div>
@@ -64,7 +64,7 @@ export default function MainContent({
                         {data.map(contest => <tr key={contest._id} className="hover:bg-zinc-800/30 transition-colors group">
                             
                             <td className="px-5 py-3.5">
-                              <Link to={`/admin/contests/edit/${contest.slug}`} className="text-sm font-semibold text-zinc-200 hover:text-orange-400 transition-colors">
+                              <Link to={`/admin/contests/edit/${contest.slug}`} className="text-sm font-semibold text-zinc-200 hover:text-brand-400 transition-colors">
                                 {contest.title}
                               </Link>
                               <p className="text-xs text-zinc-600 font-mono mt-0.5">{contest.slug}</p>
@@ -92,7 +92,7 @@ export default function MainContent({
                                   <FaEdit size={12} />
                                 </Link>
 
-                                <button onClick={() => handleDelete(contest.slug, contest.title)} title="Delete Contest" className="w-8 h-8 flex items-center justify-center rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-400 hover:text-orange-400 hover:border-orange-500/40 transition-colors">
+                                <button onClick={() => handleDelete(contest.slug, contest.title)} title="Delete Contest" className="w-8 h-8 flex items-center justify-center rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-400 hover:text-brand-400 hover:border-brand-500/40 transition-colors">
                                   <FaTrashAlt size={12} />
                                 </button>
                               </div>

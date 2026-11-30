@@ -248,11 +248,11 @@ export default function useEditProblemState() {
   const cardStyle = `bg-zinc-900 border border-zinc-800 rounded-xl p-6  mb-6`;
   const headingStyle = `text-sm font-bold text-zinc-100 uppercase tracking-wide flex items-center gap-2 mb-6 border-b border-zinc-800/80 pb-3`;
   const buttonSecondaryStyle = `bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold tracking-wider uppercase rounded-md py-2 px-4 text-xs transition-colors hover:bg-zinc-800 hover:text-white disabled:opacity-50`;
-  const buttonDangerStyle = `text-zinc-500 hover:text-orange-400 transition-colors p-1 rounded hover:bg-zinc-800`;
+  const buttonDangerStyle = `text-zinc-500 hover:text-brand-400 transition-colors p-1 rounded hover:bg-zinc-800`;
   const getDifficultyColor = diff => {
     if (diff === "Easy") return "text-emerald-400 bg-emerald-500/10 border-emerald-500/20";
     if (diff === "Medium") return "text-amber-400 bg-amber-500/10 border-amber-500/20";
-    if (diff === "Hard") return "text-orange-400 bg-orange-500/10 border-orange-500/20";
+    if (diff === "Hard") return "text-brand-400 bg-brand-500/10 border-brand-500/20";
     if (diff === "Super Hard") return "text-purple-400 bg-purple-500/10 border-purple-500/20";
     return "text-zinc-400 bg-zinc-800 border-zinc-700";
   };

@@ -1,3 +1,4 @@
+import BrandLogo from '../../../../shared/ui/BrandLogo';
 import { FaArrowLeft, FaPlay, FaPaperPlane, FaRobot } from "react-icons/fa";
 import { IoIosLock } from "react-icons/io";
 export default function TopNavbar({
@@ -15,7 +16,7 @@ export default function TopNavbar({
 }) {
   return <header className="shrink-0 flex items-center justify-between h-14 px-5 bg-zinc-950 border-b border-zinc-800 z-20 ">
         
-        <div className="flex items-center gap-5 min-w-0 overflow-hidden">
+        <div className="flex items-center gap-5 min-w-0 overflow-hidden"><BrandLogo compact className="hidden sm:inline-flex" />
           <button onClick={() => navigate("/practice")} className="group flex items-center gap-2 text-zinc-400 font-semibold text-xs tracking-wider 
                        bg-zinc-900 border border-zinc-800 rounded-md py-1.5 px-3 
                        transition-colors hover:border-zinc-700 hover:bg-zinc-800 hover:text-zinc-200">
@@ -41,14 +42,14 @@ export default function TopNavbar({
           </button>
 
           <button onClick={handleSubmit} disabled={isRunning || isSubmitting} className={submitBtnStyle}>
-            {isSubmitting ? <div className="w-3 h-3 border-2 border-orange-200 border-t-white rounded-full animate-spin"></div> : <FaPaperPlane size={10} />}
+            {isSubmitting ? <div className="w-3 h-3 border-2 border-brand-200 border-t-white rounded-full animate-spin"></div> : <FaPaperPlane size={10} />}
             <span>{isSubmitting ? "Judging..." : "Submit"}</span>
           </button>
         </div>
 
         
         <div className="flex items-center gap-3">
-          <button onClick={() => setShowAI(!showAI)} title="Ask AI" className={`flex items-center gap-2 px-3 py-1.5 rounded-md border text-xs font-bold transition-all ${showAI ? "border-orange-500/50 bg-orange-500/10 text-orange-400" : "border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800"}`}>
+          <button onClick={() => setShowAI(!showAI)} title="Ask AI" className={`flex items-center gap-2 px-3 py-1.5 rounded-md border text-xs font-bold transition-all ${showAI ? "border-brand-500/50 bg-brand-500/10 text-brand-400" : "border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800"}`}>
             <FaRobot size={14} /> AI Tutor
           </button>
         </div>

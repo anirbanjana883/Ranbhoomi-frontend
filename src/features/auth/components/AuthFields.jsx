@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { FiEye, FiEyeOff } from 'react-icons/fi';
-const inputClass = 'w-full rounded-md border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-orange-500 focus:outline-none disabled:opacity-60';
+const inputClass = 'w-full rounded-md border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-brand-500 focus:outline-none disabled:opacity-60';
 export function TextField({
   label,
   id,
@@ -20,5 +20,5 @@ export function SubmitButton({
   busy,
   children
 }) {
-  return <button type="submit" disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-md bg-orange-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-orange-400 disabled:opacity-60">{busy && <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-zinc-950/30 border-t-zinc-950" />}{busy ? 'Please wait…' : children}</button>;
+  return <button type="submit" disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-md bg-brand-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-brand-400 disabled:opacity-60">{busy && <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-zinc-950/30 border-t-zinc-950" />}{busy ? 'Please wait…' : children}</button>;
 }

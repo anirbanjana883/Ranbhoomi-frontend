@@ -67,14 +67,14 @@ export default function ForgetPassword() {
     }
   };
   return <AuthLayout title={titles[step]} description={descriptions[step]}>
-    <div className="mb-6 flex gap-2" aria-label={`Step ${step + 1} of 3`}>{titles.map((title, index) => <span key={title} className={`h-1 flex-1 rounded-full ${index <= step ? 'bg-orange-500' : 'bg-zinc-700'}`} />)}</div>
+    <div className="mb-6 flex gap-2" aria-label={`Step ${step + 1} of 3`}>{titles.map((title, index) => <span key={title} className={`h-1 flex-1 rounded-full ${index <= step ? 'bg-brand-500' : 'bg-zinc-700'}`} />)}</div>
     <form onSubmit={submit} className="space-y-4">
       {step === 0 && <TextField id="email" label="Email address" type="email" autoComplete="email" required value={email} onChange={event => setEmail(event.target.value)} disabled={busy} />}
       {step === 1 && <><p className="break-all text-sm text-zinc-300">{email}</p><TextField id="otp" label="Verification code" autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required value={otp} onChange={event => setOtp(event.target.value.replace(/\D/g, ''))} disabled={busy} /><button type="button" onClick={() => {
           setStep(0);
           setError('');
           setOtp('');
-        }} className="text-xs text-orange-300 hover:underline">Use a different email or request a new code</button></>}
+        }} className="text-xs text-brand-300 hover:underline">Use a different email or request a new code</button></>}
       {step === 2 && <><PasswordField id="new-password" label="New password" autoComplete="new-password" minLength={8} required value={password} onChange={event => setPassword(event.target.value)} disabled={busy} /><PasswordField id="confirm-password" label="Confirm password" autoComplete="new-password" minLength={8} required value={confirmation} onChange={event => setConfirmation(event.target.value)} disabled={busy} /><p className="text-xs text-zinc-400">Use at least 8 characters.</p></>}
       {error && <p role="alert" className="rounded-md border border-red-400/30 bg-red-400/10 p-3 text-sm text-red-300">{error}</p>}
       <SubmitButton busy={busy}>{['Send verification code', 'Verify code', 'Update password'][step]}</SubmitButton>

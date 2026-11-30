@@ -22,7 +22,7 @@ export const ProblemSelector = ({
           <FaSearch className="text-zinc-500" size={12} />
         </div>
         <input type="text" id="problem-search" placeholder="Search to add problems..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} onFocus={() => setShowDropdown(true)} onBlur={() => setTimeout(() => setShowDropdown(false), 200)} className="w-full pl-9 p-3 bg-zinc-950 text-zinc-200 border border-zinc-800 rounded-md text-sm
-                     focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 
+                     focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500
                      transition-colors placeholder:text-zinc-600" />
 
         
@@ -35,7 +35,7 @@ export const ProblemSelector = ({
                   <span className="font-medium truncate pr-4">{prob.title}</span>
                   <div className="flex items-center gap-2 shrink-0">
                     <span className={`text-xs uppercase tracking-wide font-bold px-1.5 py-0.5 rounded border 
-                      ${prob.difficulty === "Easy" ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20" : prob.difficulty === "Medium" ? "text-amber-400 bg-amber-500/10 border-amber-500/20" : "text-orange-400 bg-orange-500/10 border-orange-500/20"}`}>
+                      ${prob.difficulty === "Easy" ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20" : prob.difficulty === "Medium" ? "text-amber-400 bg-amber-500/10 border-amber-500/20" : "text-brand-400 bg-brand-500/10 border-brand-500/20"}`}>
                       {prob.difficulty}
                     </span>
                   </div>
@@ -62,7 +62,7 @@ export const ProblemSelector = ({
                     {prob.title}
                   </span>
                 </div>
-                <button type="button" onClick={() => onRemove(prob._id)} className="text-zinc-500 hover:text-orange-500 p-2 rounded-md hover:bg-zinc-800 transition-colors shrink-0 ml-2" title="Remove Problem">
+                <button type="button" onClick={() => onRemove(prob._id)} className="text-zinc-500 hover:text-brand-400 p-2 rounded-md hover:bg-zinc-800 transition-colors shrink-0 ml-2" title="Remove Problem">
                   <FaTrashAlt size={12} />
                 </button>
               </div>)}

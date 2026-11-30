@@ -56,12 +56,12 @@ export default function ContestForm({
                         </div>
 
                         
-                        <div className="pt-4 border-t border-orange-800/30 mt-4">
+                        <div className="pt-4 border-t border-brand-800/30 mt-4">
                             {loadingProblems ? <div className="text-zinc-500 animate-pulse">Loading available problems...</div> : <ProblemSelector allProblems={allProblems} selectedProblems={selectedProblems} onAdd={handleAddProblem} onRemove={handleRemoveProblem} />}
                         </div>
 
                         
-                        <div className="mt-8 pt-6 border-t border-orange-800/50">
+                        <div className="mt-8 pt-6 border-t border-brand-800/50">
                             <button type="submit" disabled={saving || loadingProblems} className={buttonStyle}>
                                 {saving ? 'Saving Changes...' : <><FaSave className='inline mr-2' /> Update Contest</>}
                             </button>

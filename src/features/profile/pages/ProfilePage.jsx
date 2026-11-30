@@ -9,7 +9,7 @@ import toast from "react-hot-toast";
 import "react-calendar-heatmap/dist/styles.css";
 import API from "../../../api/axios.js";
 const LoadingSpinner = () => <div className="flex flex-col items-center justify-center h-screen bg-zinc-950 space-y-4">
-    <div className="w-12 h-12 border-4 border-zinc-800 border-t-orange-600 rounded-full animate-spin"></div>
+    <div className="w-12 h-12 border-4 border-zinc-800 border-t-brand-600 rounded-full animate-spin"></div>
     <p className="text-zinc-500 font-mono text-xs uppercase tracking-wide font-bold animate-pulse">
       Loading Profile...
     </p>
@@ -20,7 +20,7 @@ const heatmapCSS = `
   .react-calendar-heatmap .color-scale-1 { fill: #573a15; rx: 3px; ry: 3px; }
   .react-calendar-heatmap .color-scale-2 { fill: #8a581c; rx: 3px; ry: 3px; }
   .react-calendar-heatmap .color-scale-3 { fill: #c47a0d; rx: 3px; ry: 3px; }
-  .react-calendar-heatmap .color-scale-4 { fill: #ffa116; rx: 3px; ry: 3px; }
+  .react-calendar-heatmap .color-scale-4 { fill: #dc3545; rx: 3px; ry: 3px; }
   .react-calendar-heatmap rect:hover { stroke: #e4e4e7; stroke-width: 1px; transition: all 0.2s; }
 `;
 export default function ProfilePage() {
@@ -86,7 +86,7 @@ export default function ProfilePage() {
   };
   if (loading) return <LoadingSpinner />;
   if (error || !profileData) {
-    return <div className="h-screen flex flex-col items-center justify-center bg-zinc-950 text-center p-4 selection:bg-orange-500/30">
+    return <div className="h-screen flex flex-col items-center justify-center bg-zinc-950 text-center p-4 selection:bg-brand-500/30">
         <h1 className="text-5xl font-semibold text-zinc-800 mb-4 tracking-tighter">404</h1>
         <p className="text-sm text-zinc-500 uppercase tracking-wide font-bold mb-8">
           {error || "Profile unavailable"}
@@ -117,12 +117,12 @@ export default function ProfilePage() {
       case "Gladiator":
         return "border-amber-500/50 ";
       case "Warrior":
-        return "border-orange-500/50 ";
+        return "border-brand-500/50 ";
       default:
         return "border-zinc-700";
     }
   };
-  return <div className="h-screen flex flex-col bg-zinc-950 text-zinc-300 font-sans selection:bg-orange-500/30 overflow-hidden">
+  return <div className="h-screen flex flex-col bg-zinc-950 text-zinc-300 font-sans selection:bg-brand-500/30 overflow-hidden">
       <style>{heatmapCSS}</style>
 
       
@@ -158,7 +158,7 @@ export default function ProfilePage() {
             
             {user.description && <div className={cardStyle}>
                 <h2 className="text-xs font-bold text-zinc-500 uppercase tracking-wide mb-3">About Me</h2>
-                <p className="text-sm text-zinc-300 leading-relaxed italic border-l-2 border-orange-500 pl-3">
+                <p className="text-sm text-zinc-300 leading-relaxed italic border-l-2 border-brand-500 pl-3">
                   "{user.description}"
                 </p>
               </div>}
@@ -184,7 +184,7 @@ export default function ProfilePage() {
                       </button>
                     </>}
 
-                  {loggedInUser.role === "master" && <button onClick={() => navigate("/admin/dashboard")} className="w-full bg-orange-500 text-zinc-950 font-bold rounded-md py-2.5 px-4 text-xs transition-colors hover:bg-orange-500 ">
+                  {loggedInUser.role === "master" && <button onClick={() => navigate("/admin/dashboard")} className="w-full bg-brand-500 text-zinc-950 font-bold rounded-md py-2.5 px-4 text-xs transition-colors hover:bg-brand-500 ">
                       Master Dashboard
                     </button>}
 

@@ -15,9 +15,9 @@ const minutes = Array.from({
 const DIFF_STYLES = {
   Easy: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
   Medium: "text-amber-400 bg-amber-500/10 border-amber-500/20",
-  Hard: "text-orange-400 bg-orange-500/10 border-orange-500/20"
+  Hard: "text-brand-400 bg-brand-500/10 border-brand-500/20"
 };
-const inputCls = "w-full px-3 py-2 bg-zinc-950 text-zinc-200 border border-zinc-800 rounded-lg text-sm " + "focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/20 " + "transition-colors placeholder:text-zinc-600";
+const inputCls = "w-full px-3 py-2 bg-zinc-950 text-zinc-200 border border-zinc-800 rounded-lg text-sm " + "focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/20 " + "transition-colors placeholder:text-zinc-600";
 const selectStyle = {
   backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2371717a' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
   backgroundPosition: "right .4rem center",
@@ -76,7 +76,7 @@ const ProblemSelector = ({
                 Hidden
               </span>
             </div>
-            <button type="button" onClick={() => onRemove(p._id)} className="ml-2 w-6 h-6 flex items-center justify-center rounded text-zinc-600 hover:text-orange-400 hover:bg-orange-500/10 transition-colors shrink-0">
+            <button type="button" onClick={() => onRemove(p._id)} className="ml-2 w-6 h-6 flex items-center justify-center rounded text-zinc-600 hover:text-brand-400 hover:bg-brand-500/10 transition-colors shrink-0">
               <FaTrashAlt size={10} />
             </button>
           </div>)}
@@ -168,14 +168,14 @@ export default function CreateContestPage() {
           </button>
           <div className="hidden sm:block w-px h-5 bg-zinc-800 shrink-0" />
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-1 h-4 bg-orange-500 rounded-full shrink-0" />
+            <div className="w-1 h-4 bg-brand-500 rounded-full shrink-0" />
             <h1 className="text-sm font-bold text-zinc-100 tracking-tight truncate">
               Create New Arena
             </h1>
           </div>
         </div>
 
-        <button onClick={handleSubmit} disabled={loading || loadingProblems} className="flex items-center gap-2 px-4 py-2 bg-orange-500 hover:bg-orange-500 text-zinc-950 text-sm font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+        <button onClick={handleSubmit} disabled={loading || loadingProblems} className="flex items-center gap-2 px-4 py-2 bg-brand-500 hover:bg-brand-500 text-zinc-950 text-sm font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
           {loading ? <div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <FaSave size={12} />}
           <span className="hidden sm:inline">{loading ? "Creating…" : "Create Contest"}</span>
         </button>

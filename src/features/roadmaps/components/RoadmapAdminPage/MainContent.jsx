@@ -62,7 +62,7 @@ export default function MainContent({
                 {roadmapData.sheet.topicOrder?.length === 0 && <div className="text-center py-16 border border-dashed border-zinc-800 rounded-xl">
                     <FaFolderOpen size={28} className="mx-auto mb-3 text-zinc-800" />
                     <p className="text-sm text-zinc-600">No topics yet</p>
-                    <button onClick={() => openModal('add', 'topic')} className="mt-3 text-xs text-orange-400 hover:text-orange-300 transition-colors font-medium">
+                    <button onClick={() => openModal('add', 'topic')} className="mt-3 text-xs text-brand-400 hover:text-brand-300 transition-colors font-medium">
                       + Add your first topic
                     </button>
                   </div>}
@@ -134,7 +134,7 @@ export default function MainContent({
                                   </button>
 
                                   <div className="flex items-center gap-1 shrink-0 ml-2">
-                                    <button onClick={() => openModal('add', 'question', subId)} className="flex items-center gap-1 px-2 py-1 text-xs font-bold uppercase tracking-wide text-orange-500 hover:text-orange-400 hover:bg-orange-500/10 rounded-md transition-colors">
+                                    <button onClick={() => openModal('add', 'question', subId)} className="flex items-center gap-1 px-2 py-1 text-xs font-bold uppercase tracking-wide text-brand-400 hover:text-brand-400 hover:bg-brand-500/10 rounded-md transition-colors">
                                       <FaPlus size={8} />
                                       <span className="hidden sm:inline">Question</span>
                                     </button>

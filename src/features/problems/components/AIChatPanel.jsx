@@ -99,7 +99,7 @@ const AIChatPanel = ({
       
       <div className="flex items-center justify-between p-3.5 bg-zinc-900 border-b border-zinc-800">
         <div className="flex items-center gap-2.5 text-zinc-100 font-bold text-sm">
-          <div className="p-1.5 bg-orange-500/10 text-orange-500 rounded-md border border-orange-500/20">
+          <div className="p-1.5 bg-brand-500/10 text-brand-400 rounded-md border border-brand-500/20">
             <FaRobot size={14} />
           </div>
           <span className="tracking-wide">Bhoomi AI</span>
@@ -107,7 +107,7 @@ const AIChatPanel = ({
 
         <div className="flex items-center gap-3">
           
-          <div className={`flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wide px-2 py-1 rounded-md border ${credits !== null && credits > 0 ? "text-emerald-400 border-emerald-500/20 bg-emerald-500/10" : "text-orange-400 border-orange-500/20 bg-orange-500/10"}`}>
+          <div className={`flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wide px-2 py-1 rounded-md border ${credits !== null && credits > 0 ? "text-emerald-400 border-emerald-500/20 bg-emerald-500/10" : "text-brand-400 border-brand-500/20 bg-brand-500/10"}`}>
             <FaBolt size={10} />
             {credits === null ? <span className="animate-pulse">...</span> : <span>{credits} left</span>}
           </div>
@@ -130,7 +130,7 @@ const AIChatPanel = ({
 
         {loading && <div className="flex justify-start">
             <div className="bg-zinc-900 p-3 rounded-xl rounded-tl-sm border border-zinc-800 flex items-center gap-2 ">
-              <FaRobot className="text-orange-500 animate-pulse" size={14} />
+              <FaRobot className="text-brand-400 animate-pulse" size={14} />
               <span className="text-zinc-400 text-xs font-medium italic tracking-wide">
                 Thinking...
               </span>
@@ -142,7 +142,7 @@ const AIChatPanel = ({
       
       <form onSubmit={handleSend} className="p-3 bg-zinc-900 border-t border-zinc-800 shrink-0">
         <div className="relative flex items-center">
-          <input type="text" value={input} onChange={e => setInput(e.target.value)} placeholder="Ask for a hint or logic check..." className="w-full bg-zinc-950 text-zinc-100 border border-zinc-800 rounded-md py-2.5 pl-3 pr-10 text-xs focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all placeholder-zinc-600 " />
+          <input type="text" value={input} onChange={e => setInput(e.target.value)} placeholder="Ask for a hint or logic check..." className="w-full bg-zinc-950 text-zinc-100 border border-zinc-800 rounded-md py-2.5 pl-3 pr-10 text-xs focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all placeholder-zinc-600 " />
           <button type="submit" disabled={loading || !input.trim() || credits !== null && credits <= 0} className="absolute right-1 top-1 bottom-1 px-3 flex items-center justify-center bg-zinc-800 text-zinc-300 rounded hover:bg-zinc-700 hover:text-white disabled:opacity-50 disabled:bg-transparent disabled:text-zinc-600 transition-colors">
             <FaPaperPlane size={12} />
           </button>

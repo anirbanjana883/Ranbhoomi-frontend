@@ -16,7 +16,7 @@ export function EmptyState({
       <p className="text-sm text-zinc-400 mb-8 max-w-sm leading-relaxed">
         {isSearch ? 'Try adjusting your search parameters or checking your spelling.' : 'Be the first warrior to initiate contact and share your experience.'}
       </p>
-      {isSearch && <button onClick={onClear} className="font-mono text-sm text-orange-500 hover:text-orange-400 transition-colors font-bold flex items-center gap-1">
+      {isSearch && <button onClick={onClear} className="font-mono text-sm text-brand-400 hover:text-brand-400 transition-colors font-bold flex items-center gap-1">
           <FaTimes size={12} /> Clear Search
         </button>}
       {!isSearch && isLoggedIn && <button onClick={onNew} className="flex items-center gap-2 px-5 py-2.5 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 font-mono text-sm font-bold rounded-md transition-colors">

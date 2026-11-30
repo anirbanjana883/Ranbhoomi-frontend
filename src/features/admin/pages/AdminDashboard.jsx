@@ -6,7 +6,7 @@ import { serverUrl } from "../../../api/axios.js";
 import { FaCheck, FaTimes, FaArrowLeft } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 const LoadingSpinner = () => <div className="flex items-center justify-center min-h-screen bg-zinc-950">
-    <div className="w-20 h-20 border-8 border-t-transparent border-orange-600 rounded-full animate-spin
+    <div className="w-20 h-20 border-8 border-t-transparent border-brand-600 rounded-full animate-spin
                     "></div>
   </div>;
 const Tab = ({
@@ -14,7 +14,7 @@ const Tab = ({
   isActive,
   onClick
 }) => <button onClick={onClick} className={`px-5 py-2.5 text-base font-bold transition-all duration-300 border-b-2
-                   ${isActive ? "border-orange-500 text-orange-400 " : "border-transparent text-zinc-500 hover:text-zinc-300 hover:border-zinc-700/50"}`}>
+                   ${isActive ? "border-brand-500 text-brand-400 " : "border-transparent text-zinc-500 hover:text-zinc-300 hover:border-zinc-700/50"}`}>
     {label}
   </button>;
 function AdminDashboard() {
@@ -93,11 +93,11 @@ function AdminDashboard() {
   const isLoading = activeTab === "requests" && loadingRequests || activeTab === "users" && loadingUsers;
   return <>
       <button onClick={() => navigate(-1)} className="fixed top-[5.5rem] left-4 sm:left-6 z-40 flex items-center gap-2 bg-zinc-950/80 
-                           border border-orange-600/30 
-                           text-orange-500 font-bold rounded-full py-1.5 px-3 sm:py-2 sm:px-4 text-xs sm:text-sm
+                           border border-brand-600/30
+                           text-brand-400 font-bold rounded-full py-1.5 px-3 sm:py-2 sm:px-4 text-xs sm:text-sm
                            transition-all duration-300 transform
-                           hover:border-orange-600/70 
-                           hover:text-orange-400 hover:scale-105">
+                           hover:border-brand-600/70
+                           hover:text-brand-400 hover:scale-105">
         <FaArrowLeft />
         <span className="hidden sm:inline">Back</span>{" "}
         
@@ -120,9 +120,9 @@ function AdminDashboard() {
           </div>
 
           
-          {isLoading ? <LoadingSpinner /> : <div className="bg-zinc-950 border border-orange-600/30
+          {isLoading ? <LoadingSpinner /> : <div className="bg-zinc-950 border border-brand-600/30
                                     
-                                    hover:border-orange-600/50  // Subtler hover glow
+                                    hover:border-brand-600/50  // Subtler hover glow
                                     rounded-xl overflow-hidden transition-all duration-300">
               {" "}
               
@@ -145,28 +145,28 @@ const AdminRequestsTable = ({
   return <>
       <div className="overflow-x-auto">
         <table className="w-full text-left min-w-[600px]">
-          <thead className="border-b border-orange-600/30 bg-zinc-950/20">
+          <thead className="border-b border-brand-600/30 bg-zinc-950/20">
             {" "}
             
             <tr>
               
-              <th className="p-3 text-base text-orange-400 ">
+              <th className="p-3 text-base text-brand-400 ">
                 User
               </th>
-              <th className="p-3 text-base text-orange-400 ">
+              <th className="p-3 text-base text-brand-400 ">
                 Reason
               </th>
-              <th className="p-3 text-base text-orange-400  text-center">
+              <th className="p-3 text-base text-brand-400  text-center">
                 Actions
               </th>
             </tr>
           </thead>
           <tbody>
-            {requests.map(req => <tr key={req._id} className="border-t border-orange-600/20 hover:bg-orange-900/10 transition-colors">
+            {requests.map(req => <tr key={req._id} className="border-t border-brand-600/20 hover:bg-brand-900/10 transition-colors">
                 <td className="p-3 flex items-center gap-2.5">
                   {" "}
                   
-                  <img src={req.userId?.photoUrl || `https://api.dicebear.com/8.x/lorelei/svg?seed=${req.userId?.username || "default"}`} alt="" className="w-9 h-9 rounded-full object-cover border border-orange-700/50" />{" "}
+                  <img src={req.userId?.photoUrl || `https://api.dicebear.com/8.x/lorelei/svg?seed=${req.userId?.username || "default"}`} alt="" className="w-9 h-9 rounded-full object-cover border border-brand-700/50" />{" "}
                   
                   <div>
                     <p className="text-white font-medium text-sm">
@@ -189,7 +189,7 @@ const AdminRequestsTable = ({
                   <button onClick={() => onReview(req._id, "approve")} className="p-1.5 bg-green-600/20 text-green-400 rounded-md border border-green-600/50  hover:bg-green-600/40 hover:text-white  transition-all transform hover:scale-110" title="Approve">
                     <FaCheck size={16} />
                   </button>
-                  <button onClick={() => onReview(req._id, "reject")} className="p-1.5 bg-orange-600/20 text-orange-400 rounded-md border border-orange-600/50  hover:bg-orange-600/40 hover:text-white  transition-all transform hover:scale-110" title="Reject">
+                  <button onClick={() => onReview(req._id, "reject")} className="p-1.5 bg-brand-600/20 text-brand-400 rounded-md border border-brand-600/50  hover:bg-brand-600/40 hover:text-white  transition-all transform hover:scale-110" title="Reject">
                     <FaTimes size={16} />
                   </button>
                 </td>

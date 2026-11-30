@@ -33,7 +33,7 @@ export default function SubTopicRow({
           <div className="hidden sm:flex gap-1">
             {Array.from({
             length: Math.min(subTotalQ, 10)
-          }).map((_, i) => <div key={i} className={`w-1.5 h-1.5 rounded-full transition-colors ${i < dotsFilled ? 'bg-orange-500' : 'bg-zinc-800'}`} />)}
+          }).map((_, i) => <div key={i} className={`w-1.5 h-1.5 rounded-full transition-colors ${i < dotsFilled ? 'bg-brand-500' : 'bg-zinc-800'}`} />)}
           </div>
           <span className="text-xs font-mono text-white">
             {subSolvedQ}<span className="text-white">/{subTotalQ}</span>

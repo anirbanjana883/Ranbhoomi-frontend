@@ -6,7 +6,7 @@ import { toast } from "react-hot-toast";
 import { FaArrowLeft, FaPlus, FaTimes, FaCogs } from "react-icons/fa";
 import API from "../../../api/axios.js";
 const LoadingSpinner = () => <div className="flex items-center justify-center h-screen w-screen bg-zinc-950">
-    <div className="w-12 h-12 border-4 border-zinc-800 border-t-orange-600 rounded-full animate-spin"></div>
+    <div className="w-12 h-12 border-4 border-zinc-800 border-t-brand-600 rounded-full animate-spin"></div>
   </div>;
 const DifficultyBadge = ({
   difficulty
@@ -14,7 +14,7 @@ const DifficultyBadge = ({
   const map = {
     Easy: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
     Medium: "text-amber-400 bg-amber-500/10 border-amber-500/20",
-    Hard: "text-orange-400 bg-orange-500/10 border-orange-500/20",
+    Hard: "text-brand-400 bg-brand-500/10 border-brand-500/20",
     "Super Hard": "text-purple-400 bg-purple-500/10 border-purple-500/20"
   };
   return <span className={`inline-flex items-center px-2.5 py-0.5 rounded border text-xs uppercase tracking-wide font-bold ${map[difficulty] ?? "text-zinc-400 bg-zinc-800 border-zinc-700"}`}>
@@ -122,7 +122,7 @@ export default function ProblemManagementPage() {
       All: `${basePillStyle} bg-zinc-200 border-zinc-300 text-zinc-900 `,
       Easy: `${basePillStyle} bg-emerald-500/10 border-emerald-500/30 text-emerald-400`,
       Medium: `${basePillStyle} bg-amber-500/10 border-amber-500/30 text-amber-400`,
-      Hard: `${basePillStyle} bg-orange-500/10 border-orange-500/30 text-orange-400`,
+      Hard: `${basePillStyle} bg-brand-500/10 border-brand-500/30 text-brand-400`,
       "Super Hard": `${basePillStyle} bg-purple-500/10 border-purple-500/30 text-purple-400`
     }[d] ?? "";
   };
@@ -131,7 +131,7 @@ export default function ProblemManagementPage() {
   const tableCellStyle = `px-6 py-4 text-sm align-middle`;
   const initialLoading = loading && problems.length === 0 && availableTags.length === 0;
   if (initialLoading) return <LoadingSpinner />;
-  return <div className="h-screen flex flex-col bg-zinc-950 text-zinc-300 font-sans selection:bg-orange-500/30 overflow-hidden">
+  return <div className="h-screen flex flex-col bg-zinc-950 text-zinc-300 font-sans selection:bg-brand-500/30 overflow-hidden">
       
       
       <header className="shrink-0 h-16 px-4 sm:px-6 lg:px-8 bg-zinc-950 border-b border-zinc-800 z-20 flex items-center justify-between ">
@@ -157,7 +157,7 @@ export default function ProblemManagementPage() {
 
         
         <div className="flex items-center shrink-0">
-          <Link to="/admin/problems/create" className="flex items-center gap-2 bg-orange-500 text-zinc-950 font-bold tracking-wider uppercase rounded-md py-2 px-4 text-xs sm:text-xs transition-colors duration-200 hover:bg-orange-500 ">
+          <Link to="/admin/problems/create" className="flex items-center gap-2 bg-brand-500 text-zinc-950 font-bold tracking-wider uppercase rounded-md py-2 px-4 text-xs sm:text-xs transition-colors duration-200 hover:bg-brand-500 ">
             <FaPlus size={12} />
             <span className="hidden sm:inline">Forge Problem</span>
           </Link>
@@ -192,9 +192,9 @@ export default function ProblemManagementPage() {
           {selectedTags.length > 0 && <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-zinc-800/40">
               {selectedTags.map(tag => <span key={tag} className="flex items-center gap-1.5 px-2.5 py-1 bg-zinc-950 border border-zinc-800 text-zinc-300 rounded text-xs uppercase font-bold tracking-wide">
                   {tag.replace(/-/g, " ")}
-                  <button onClick={() => handleTagSelect(tag)} className="text-zinc-600 hover:text-orange-500 transition-colors"><FaTimes size={10} /></button>
+                  <button onClick={() => handleTagSelect(tag)} className="text-zinc-600 hover:text-brand-400 transition-colors"><FaTimes size={10} /></button>
                 </span>)}
-              <button onClick={() => setSelectedTags([])} className="text-xs uppercase font-bold tracking-wide text-zinc-500 hover:text-orange-400 ml-2 transition-colors">
+              <button onClick={() => setSelectedTags([])} className="text-xs uppercase font-bold tracking-wide text-zinc-500 hover:text-brand-400 ml-2 transition-colors">
                 Clear All
               </button>
             </div>}

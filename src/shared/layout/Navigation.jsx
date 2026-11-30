@@ -6,11 +6,9 @@ import { toast } from 'react-hot-toast';
 import API from '../../api/axios';
 import { setUserData } from '../../store/userSlice';
 import { navigationLinks } from './navigationLinks';
+import BrandLogo from '../ui/BrandLogo';
 export function Brand() {
-  return <Link to="/" aria-label="Ranbhoomi home" className="flex shrink-0 items-center gap-2.5 text-base font-semibold tracking-tight text-zinc-100">
-    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500 font-mono text-lg font-bold text-zinc-950" aria-hidden="true">R</span>
-    <span>ranbhoomi<span className="text-orange-400">.</span></span>
-  </Link>;
+  return <BrandLogo />;
 }
 export default function Navigation() {
   const {
@@ -56,15 +54,15 @@ export default function Navigation() {
   };
   const linkClass = ({
     isActive
-  }) => `flex h-14 items-center border-b-2 px-3 text-sm transition-colors ${isActive ? 'border-orange-500 text-zinc-100' : 'border-transparent text-zinc-400 hover:text-zinc-100'}`;
-  return <header className="relative z-40 border-b border-zinc-800 bg-zinc-900" ref={menuRef}>
+  }) => `flex h-14 items-center border-b-2 px-3 text-sm transition-colors ${isActive ? 'border-brand-500 text-zinc-100' : 'border-transparent text-zinc-400 hover:text-zinc-100'}`;
+  return <header className="sticky top-0 z-40 border-b border-zinc-800 bg-zinc-950" ref={menuRef}>
       <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-5 px-4 sm:px-6 lg:px-8">
         <Brand />
         <nav aria-label="Main navigation" className="mr-auto hidden items-center lg:flex">
           {navigationLinks.map(link => <NavLink key={link.path} to={link.path} className={linkClass}>{link.title}</NavLink>)}
         </nav>
         <div className="flex items-center gap-3">
-          <Link to="/premium" className="hidden rounded-md border border-orange-500/30 bg-orange-500/10 px-3 py-1.5 text-sm font-medium text-orange-300 sm:block">Premium</Link>
+          <Link to="/premium" className="hidden rounded-md border border-brand-500/30 bg-brand-500/10 px-3 py-1.5 text-sm font-medium text-brand-300 sm:block">Go Premium ↗</Link>
           {userData ? <div className="relative">
             <button aria-label="Account menu" aria-expanded={profileOpen} onClick={() => setProfileOpen(value => !value)} className="flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-zinc-800">
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-zinc-700 text-sm text-zinc-100">{(userData.name || userData.username || 'U')[0].toUpperCase()}</span><FiChevronDown size={13} />
@@ -77,6 +75,7 @@ export default function Navigation() {
               <button disabled={loggingOut} onClick={logout} className="flex w-full items-center gap-2 rounded px-3 py-2 text-sm hover:bg-zinc-800"><FiLogOut />{loggingOut ? 'Signing out…' : 'Sign out'}</button>
             </div>}
           </div> : <Link to="/login" className="rounded-md px-3 py-1.5 text-sm text-zinc-200 hover:bg-zinc-800">Sign in</Link>}
+          {!userData && pathname === '/' && <Link to="/signup" className="hidden rounded-md bg-brand-500 px-4 py-2 text-xs font-semibold text-zinc-950 transition-colors hover:bg-brand-400 sm:block">Get started ↗</Link>}
           <button className="rounded-md p-2 text-zinc-200 hover:bg-zinc-800 lg:hidden" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(value => !value)}>{open ? <FiX size={20} /> : <FiMenu size={20} />}</button>
         </div>
       </div>
@@ -84,7 +83,7 @@ export default function Navigation() {
         {[...navigationLinks, {
         title: 'Premium',
         path: '/premium'
-      }].map(link => <Link key={link.path} to={link.path} onClick={() => setOpen(false)} aria-current={pathname === link.path ? 'page' : undefined} className={`block rounded-md px-3 py-2.5 text-sm ${pathname === link.path ? 'bg-zinc-800 text-orange-400' : 'text-zinc-300 hover:bg-zinc-800'}`}>{link.title}</Link>)}
+      }].map(link => <Link key={link.path} to={link.path} onClick={() => setOpen(false)} aria-current={pathname === link.path ? 'page' : undefined} className={`block rounded-md px-3 py-2.5 text-sm ${pathname === link.path ? 'bg-zinc-800 text-brand-400' : 'text-zinc-300 hover:bg-zinc-800'}`}>{link.title}</Link>)}
       </nav>}
     </header>;
 }

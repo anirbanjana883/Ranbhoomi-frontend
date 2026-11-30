@@ -23,7 +23,7 @@ export default function TableSection({
 
           
           {loading && <div className="absolute inset-x-0 bottom-0 top-[48px] bg-zinc-950/60  flex items-center justify-center z-20">
-              <div className="w-8 h-8 border-2 border-zinc-800 border-t-orange-500 rounded-full animate-spin"></div>
+              <div className="w-8 h-8 border-2 border-zinc-800 border-t-brand-500 rounded-full animate-spin"></div>
             </div>}
 
           
@@ -53,7 +53,7 @@ export default function TableSection({
                   setSelectedTags([]);
                   setSearchQuery("");
                   setSelectedCompany("All");
-                }} className="text-orange-400 text-xs font-medium hover:underline">
+                }} className="text-brand-400 text-xs font-medium hover:underline">
                           Reset all filters
                         </button>
                       </div>
@@ -62,7 +62,7 @@ export default function TableSection({
                       
                       <td className={tableCellStyle}>
                         <div className="flex items-center gap-3">
-                          <Link to={`/admin/problems/edit/${prob.slug}`} className="text-sm font-bold text-zinc-200 hover:text-orange-400 transition-colors">
+                          <Link to={`/admin/problems/edit/${prob.slug}`} className="text-sm font-bold text-zinc-200 hover:text-brand-400 transition-colors">
                             {prob.title}
                           </Link>
                           {prob.isPremium && <span className="px-2 py-0.5 rounded border text-xs uppercase font-bold tracking-wide bg-amber-500/10 border-amber-500/20 text-amber-500">Premium</span>}
@@ -98,7 +98,7 @@ export default function TableSection({
                           <Link to={`/admin/problems/edit/${prob.slug}`} className="p-2 bg-zinc-800 text-zinc-400 border border-zinc-700 rounded-md hover:bg-zinc-700 hover:text-blue-400 transition-colors" title="Edit Problem">
                             <FaEdit size={14} />
                           </Link>
-                          <button onClick={() => handleDelete(prob.slug, prob.title)} className="p-2 bg-zinc-800 text-zinc-400 border border-zinc-700 rounded-md hover:bg-zinc-700 hover:text-orange-400 transition-colors" title="Delete Problem">
+                          <button onClick={() => handleDelete(prob.slug, prob.title)} className="p-2 bg-zinc-800 text-zinc-400 border border-zinc-700 rounded-md hover:bg-zinc-700 hover:text-brand-400 transition-colors" title="Delete Problem">
                             <FaTrashAlt size={14} />
                           </button>
                         </div>

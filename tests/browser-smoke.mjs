@@ -100,7 +100,7 @@ export async function runBrowserSmoke(browserPage, screenshotDirectory) {
     await qa.goto(origin + pathname, { waitUntil: 'domcontentloaded' });
     await qa.locator('#main-content').waitFor();
   };
-  const screenshot = async name => { if (screenshotDirectory) await qa.screenshot({ path: screenshotDirectory + '/' + name + '.png', fullPage: true }); };
+  const screenshot = async name => { if (screenshotDirectory) { await qa.evaluate(async () => { window.scrollTo(0, 0); if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))); }); await qa.screenshot({ path: screenshotDirectory + '/' + name + '.png', fullPage: true }); } };
   try {
     await navigate('/practice');
     await qa.getByRole('link', { name: 'Two Sum', exact: true }).waitFor();
@@ -141,7 +141,13 @@ export async function runBrowserSmoke(browserPage, screenshotDirectory) {
       assert(!(await qa.getByRole('heading', { name: 'This page couldn’t load' }).count()), pathname + ': render error');
       assert(new URL(qa.url()).pathname === pathname, pathname + ': redirected unexpectedly');
       checks.push(pathname + ': rendered');
-      if (['/contests', '/community', '/profile/demo', '/admin/problems/create'].includes(pathname)) await screenshot(pathname.slice(1).replaceAll('/', '-'));
+      if (['/contests', '/community', '/profile/demo', '/admin/problems/create', '/roadmaps', '/interview'].includes(pathname)) {
+        await screenshot(pathname.slice(1).replaceAll('/', '-'));
+        await qa.setViewportSize({ width: 390, height: 844 });
+        assert(await qa.evaluate(() => document.documentElement.scrollWidth <= innerWidth), pathname + ': mobile overflow');
+        await screenshot(pathname.slice(1).replaceAll('/', '-') + '-mobile');
+        await qa.setViewportSize({ width: 1800, height: 1125 });
+      }
     }
     await qa.addInitScript(() => {
       if (location.pathname === '/interview/room-test') navigator.mediaDevices.getUserMedia = async () => { throw new Error('Test camera permission denied'); };
@@ -194,7 +200,14 @@ export async function runBrowserSmoke(browserPage, screenshotDirectory) {
     await screenshot('login-mobile');
     assert(await qa.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Login overflows on mobile');
     await navigate('/');
-    await qa.getByRole('heading', { name: 'A little practice. A lot of progress.' }).waitFor();
+    await qa.getByRole('heading', { name: 'Less scrolling. More solving.' }).waitFor();
+    const logo = qa.locator('header img[alt="Ranbhoomi"]').first();
+    assert(await logo.evaluate(img => img.complete && img.naturalWidth > 0), 'Original logo did not load');
+    await qa.locator('summary').filter({ hasText: 'Can I start for free?' }).click();
+    assert(await qa.locator('details[open]').count() === 1, 'FAQ did not expand');
+    await qa.getByLabel('Preview language').selectOption('JavaScript');
+    await qa.getByRole('tab', { name: 'Result', exact: true }).click();
+    await qa.getByText('Expected result', { exact: true }).waitFor();
     await qa.getByRole('button', { name: 'Open navigation' }).click();
     assert(await qa.locator('#mobile-navigation').getByRole('link', { name: 'Contests', exact: true }).count() === 1, 'Mobile navigation lost a primary link');
     await qa.keyboard.press('Escape');

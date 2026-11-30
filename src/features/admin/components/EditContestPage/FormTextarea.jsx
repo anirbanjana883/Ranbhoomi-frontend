@@ -12,6 +12,6 @@ export const FormTextarea = ({
       {label}
     </label>
     <textarea id={id} name={name || id} value={value} onChange={onChange} required={required} placeholder={placeholder} rows={rows} className="w-full p-3 bg-zinc-950 text-zinc-200 border border-zinc-800 rounded-md text-sm resize-y leading-relaxed
-                 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 
+                 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500
                  transition-colors placeholder:text-zinc-600 custom-scrollbar" />
   </div>;

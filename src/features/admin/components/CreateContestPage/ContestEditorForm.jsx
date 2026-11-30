@@ -24,7 +24,7 @@ export default function ContestEditorForm({
             
             <div>
               <p className="text-xs uppercase tracking-wide font-bold text-zinc-100 mb-4 flex items-center gap-2">
-                <span className="w-1 h-3 bg-orange-500 rounded-full inline-block" />
+                <span className="w-1 h-3 bg-brand-500 rounded-full inline-block" />
                 Contest Details
               </p>
               <div className="space-y-3">
@@ -113,14 +113,14 @@ export default function ContestEditorForm({
           
           <div className="flex-1 min-h-0">
             {loadingProblems ? <div className="h-full flex items-center justify-center gap-3 border border-zinc-800 rounded-xl bg-zinc-900/40">
-                <div className="w-4 h-4 border-2 border-zinc-700 border-t-orange-500 rounded-full animate-spin" />
+                <div className="w-4 h-4 border-2 border-zinc-700 border-t-brand-500 rounded-full animate-spin" />
                 <span className="text-sm text-zinc-500">Loading problem repository…</span>
               </div> : <ProblemSelector allProblems={allProblems} selectedProblems={selectedProblems} onAdd={p => setSelectedProblems(prev => [...prev, p])} onRemove={id => setSelectedProblems(prev => prev.filter(p => p._id !== id))} />}
           </div>
 
           
           <div className="shrink-0 mt-4 lg:hidden">
-            <button onClick={handleSubmit} disabled={loading || loadingProblems} className="w-full flex items-center justify-center gap-2 py-3 bg-orange-500 hover:bg-orange-500 text-zinc-950 text-sm font-bold rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+            <button onClick={handleSubmit} disabled={loading || loadingProblems} className="w-full flex items-center justify-center gap-2 py-3 bg-brand-500 hover:bg-brand-500 text-zinc-950 text-sm font-bold rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
               {loading ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Creating…</> : <><FaSave size={13} /> Create Official Contest</>}
             </button>
           </div>

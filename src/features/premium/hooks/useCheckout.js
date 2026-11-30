@@ -43,7 +43,7 @@ export default function useCheckout() {
           email: userData.email
         },
         theme: {
-          color: '#ffa116'
+          color: '#dc3545'
         },
         modal: {
           ondismiss: () => setPendingPlan(null)

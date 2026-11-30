@@ -22,7 +22,7 @@ export default function ProgressBanner({
     total: totalM
   }, {
     label: 'Hard',
-    color: 'bg-orange-500',
+    color: 'bg-brand-500',
     solved: stats.hard || 0,
     total: totalH
   }];

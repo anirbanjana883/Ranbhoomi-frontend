@@ -93,14 +93,14 @@ export default function QuestionTable({
 
                   
                   <td className="py-3 px-4 text-center">
-                    <button onClick={() => comingSoon('Arena')} className="text-xs font-bold uppercase tracking-wide text-orange-500/80 hover:text-yellow-400 transition-colors border border-orange-500/20 hover:border-orange-400/40 px-2.5 py-1 rounded">
+                    <button onClick={() => comingSoon('Arena')} className="text-xs font-bold uppercase tracking-wide text-brand-400/80 hover:text-yellow-400 transition-colors border border-brand-500/20 hover:border-brand-400/40 px-2.5 py-1 rounded">
                       Solve
                     </button>
                   </td>
 
                   
                   <td className="py-3 px-4 text-center">
-                    <button onClick={() => comingSoon('Video')} className="inline-flex justify-center w-full text-zinc-400 hover:text-orange-500 transition-colors">
+                    <button onClick={() => comingSoon('Video')} className="inline-flex justify-center w-full text-zinc-400 hover:text-brand-400 transition-colors">
                       <FaPlayCircle size={16} />
                     </button>
                   </td>

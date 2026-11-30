@@ -1,3 +1,4 @@
+import PageIntro from '../../../../shared/ui/PageIntro';
 import { FaTimes } from "react-icons/fa";
 import { PostCardSkeleton } from "../CommunityAtoms.jsx";
 import PostCard from "../PostCard.jsx";
@@ -20,7 +21,7 @@ export default function CommunityFeed({
 }) {
   return <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar">
           <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-8">
+            <div className="mb-7"><PageIntro eyebrow="SOLO PRACTICE. SHARED ENERGY." title="Find your people. Build your momentum." description="Share a breakthrough, swap approaches, or ask the question that helps you move forward." /></div><div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-8">
 
               
               <div className="min-w-0">
@@ -28,7 +29,7 @@ export default function CommunityFeed({
                     <span className="font-mono text-xs text-zinc-400">
                       Results for <span className="text-zinc-100 font-bold">"{appliedSearch}"</span>
                     </span>
-                    <button onClick={clearSearch} className="font-mono text-xs uppercase font-bold text-zinc-500 hover:text-orange-400 transition-colors flex items-center gap-1">
+                    <button onClick={clearSearch} className="font-mono text-xs uppercase font-bold text-zinc-500 hover:text-brand-400 transition-colors flex items-center gap-1">
                       <FaTimes size={10} /> Clear
                     </button>
                   </div>}

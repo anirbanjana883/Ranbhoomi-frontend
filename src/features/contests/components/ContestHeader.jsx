@@ -1,3 +1,4 @@
+import BrandLogo from '../../../shared/ui/BrandLogo';
 import { useNavigate } from 'react-router-dom';
 import { FaChevronLeft, FaFlagCheckered, FaPlay, FaPaperPlane } from 'react-icons/fa';
 import ContestTimer from "./ContestTimer.jsx";
@@ -16,7 +17,7 @@ export default function ContestHeader({
   return <header className="h-14 bg-zinc-950 border-b border-zinc-800 flex items-center justify-between px-4 sm:px-6 z-20 shrink-0 ">
       
       
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-4"><BrandLogo compact className="hidden sm:inline-flex" />
         <button onClick={() => navigate(`/contest/${contest.slug}`)} className="p-1.5 rounded-md text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition-colors" title="Back to Arena Dashboard">
           <FaChevronLeft size={12} />
         </button>
@@ -50,8 +51,8 @@ export default function ContestHeader({
           </button>
 
           
-          <button onClick={handleSubmit} disabled={isRunning || isSubmitting} className="flex items-center gap-1.5 px-4 sm:px-6 py-1.5 rounded-md font-semibold text-xs transition-colors duration-200 bg-orange-500 text-zinc-950 border border-transparent hover:bg-orange-500  disabled:opacity-50 disabled:cursor-wait focus:outline-none">
-            {isSubmitting ? <div className="w-3 h-3 border-2 border-orange-200 border-t-white rounded-full animate-spin"></div> : <FaPaperPlane size={10} />}
+          <button onClick={handleSubmit} disabled={isRunning || isSubmitting} className="flex items-center gap-1.5 px-4 sm:px-6 py-1.5 rounded-md font-semibold text-xs transition-colors duration-200 bg-brand-500 text-zinc-950 border border-transparent hover:bg-brand-500  disabled:opacity-50 disabled:cursor-wait focus:outline-none">
+            {isSubmitting ? <div className="w-3 h-3 border-2 border-brand-200 border-t-white rounded-full animate-spin"></div> : <FaPaperPlane size={10} />}
             <span className="hidden sm:inline">{isSubmitting ? "Judging..." : "Submit"}</span>
             <span className="sm:hidden">{isSubmitting ? "..." : "Submit"}</span>
           </button>

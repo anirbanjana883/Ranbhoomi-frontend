@@ -63,7 +63,7 @@ export default function ScrollableContentArea({
         
         {activeLeftTab === "solution" && <div className="animate-in fade-in duration-300">
             {loadingSolution && <div className="flex justify-center items-center h-48">
-                <div className="w-8 h-8 border-4 border-zinc-800 border-t-orange-500 rounded-full animate-spin"></div>
+                <div className="w-8 h-8 border-4 border-zinc-800 border-t-brand-500 rounded-full animate-spin"></div>
               </div>}
             
             {!loadingSolution && solution && <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5 md:p-6 ">
@@ -89,7 +89,7 @@ export default function ScrollableContentArea({
         {activeLeftTab === "submissions" && <div className="animate-in fade-in duration-300">
             <h2 className="text-lg font-bold text-zinc-100 mb-4 tracking-tight">My Submissions</h2>
             {loadingSubmissions ? <div className="flex justify-center items-center h-48">
-                <div className="w-8 h-8 border-4 border-zinc-800 border-t-orange-500 rounded-full animate-spin"></div>
+                <div className="w-8 h-8 border-4 border-zinc-800 border-t-brand-500 rounded-full animate-spin"></div>
               </div> : !submissions || submissions.length === 0 ? <div className="flex flex-col items-center justify-center text-center p-4 mt-10">
                 <div className="p-8 bg-zinc-900/50 border border-zinc-800 border-dashed rounded-xl max-w-sm w-full">
                   <FaPaperPlane size={32} className="text-zinc-700 mb-4 mx-auto" />
@@ -109,8 +109,8 @@ export default function ScrollableContentArea({
             
             <form onSubmit={handlePostComment} className="mb-8">
               <div className="relative">
-                <textarea value={newComment} onChange={e => setNewComment(e.target.value)} placeholder="Share your thoughts, hints, or solution..." className="w-full bg-zinc-900 text-zinc-200 border border-zinc-800 rounded-xl p-4 pr-12 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 text-sm resize-none transition-all placeholder:text-zinc-600 " rows="3" />
-                <button type="submit" disabled={isPosting || !newComment.trim()} className="absolute bottom-4 right-4 text-zinc-500 hover:text-orange-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors" title="Post Comment">
+                <textarea value={newComment} onChange={e => setNewComment(e.target.value)} placeholder="Share your thoughts, hints, or solution..." className="w-full bg-zinc-900 text-zinc-200 border border-zinc-800 rounded-xl p-4 pr-12 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-sm resize-none transition-all placeholder:text-zinc-600 " rows="3" />
+                <button type="submit" disabled={isPosting || !newComment.trim()} className="absolute bottom-4 right-4 text-zinc-500 hover:text-brand-400 disabled:opacity-50 disabled:cursor-not-allowed transition-colors" title="Post Comment">
                   <FaPaperPlane size={14} />
                 </button>
               </div>
@@ -119,7 +119,7 @@ export default function ScrollableContentArea({
             
             <div className="flex-grow space-y-5">
               {loadingComments ? <div className="flex justify-center items-center py-10">
-                   <div className="w-6 h-6 border-2 border-zinc-800 border-t-orange-500 rounded-full animate-spin"></div>
+                   <div className="w-6 h-6 border-2 border-zinc-800 border-t-brand-500 rounded-full animate-spin"></div>
                 </div> : !comments || comments.length === 0 ? <div className="text-center py-10 bg-zinc-900/50 border border-zinc-800 border-dashed rounded-xl">
                    <p className="text-sm text-zinc-500 font-medium">No discussions yet. Start the conversation!</p>
                 </div> : comments.map(comment => <div key={comment._id} className="flex gap-3 group">
@@ -143,7 +143,7 @@ export default function ScrollableContentArea({
                           </p>
                           
                           
-                          {userData && userData._id === comment.user?._id && <button onClick={() => handleDeleteComment(comment._id)} className="absolute top-2 right-2 text-zinc-600 hover:text-orange-500 opacity-0 group-hover:opacity-100 transition-opacity duration-200 p-1 bg-zinc-950 rounded" title="Delete Comment">
+                          {userData && userData._id === comment.user?._id && <button onClick={() => handleDeleteComment(comment._id)} className="absolute top-2 right-2 text-zinc-600 hover:text-brand-400 opacity-0 group-hover:opacity-100 transition-opacity duration-200 p-1 bg-zinc-950 rounded" title="Delete Comment">
                                   <FaTrash size={12} />
                               </button>}
                       </div>

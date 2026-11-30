@@ -35,7 +35,7 @@ export default function CreateProblemPage() {
     addTestCase,
     getDifficultyColor
   } = useCreateProblemState();
-  return <div className="h-screen flex flex-col bg-zinc-950 text-zinc-300 font-sans selection:bg-orange-500/30 overflow-hidden">
+  return <div className="h-screen flex flex-col bg-zinc-950 text-zinc-300 font-sans selection:bg-brand-500/30 overflow-hidden">
       
       
       <header className="shrink-0 h-16 px-4 sm:px-6 lg:px-8 bg-zinc-950 border-b border-zinc-800 z-20 flex items-center justify-between ">
@@ -47,7 +47,7 @@ export default function CreateProblemPage() {
           <div className="w-px h-5 bg-zinc-800 shrink-0 hidden sm:block" />
           <div className="min-w-0 flex flex-col justify-center">
             <h1 className="text-sm sm:text-base font-bold text-zinc-100 tracking-tight leading-none truncate flex items-center gap-2">
-               <FaFire className="text-orange-500" size={14} /> Forge Problem
+               <FaFire className="text-brand-400" size={14} /> Forge Problem
             </h1>
             <p className="text-xs uppercase tracking-wide font-bold text-zinc-500 leading-none mt-1 hidden sm:block">
               Auto-Compiler Engine Active
@@ -62,7 +62,7 @@ export default function CreateProblemPage() {
           <button onClick={handleSaveDraft} type="button" disabled={loading} className={buttonSecondaryStyle}>
             Save Draft
           </button>
-          <button onClick={handleSubmit} disabled={loading} className="bg-orange-500 hover:bg-orange-500 text-zinc-950 font-bold tracking-wider uppercase rounded-md py-2 px-5 text-xs transition-colors  disabled:opacity-50 flex items-center gap-2">
+          <button onClick={handleSubmit} disabled={loading} className="bg-brand-500 hover:bg-brand-500 text-zinc-950 font-bold tracking-wider uppercase rounded-md py-2 px-5 text-xs transition-colors  disabled:opacity-50 flex items-center gap-2">
             {loading ? "Forging..." : <><FaSave size={12} /> Publish</>}
           </button>
         </div>
@@ -90,10 +90,10 @@ export default function CreateProblemPage() {
             </div>
 
             
-            <div className={`${cardStyle} border-orange-500/20 bg-zinc-900/80`}>
+            <div className={`${cardStyle} border-brand-500/20 bg-zinc-900/80`}>
               <div className="flex items-center justify-between mb-6 border-b border-zinc-800/80 pb-3">
-                <h2 className="text-sm font-bold text-zinc-100 uppercase tracking-wide flex items-center gap-2"><FaCodeBranch className="text-orange-500" /> Engine Signature</h2>
-                <span className="text-xs bg-orange-500/10 text-orange-400 px-2 py-0.5 rounded border border-orange-500/20 font-bold uppercase tracking-wide">Auto-Compiler</span>
+                <h2 className="text-sm font-bold text-zinc-100 uppercase tracking-wide flex items-center gap-2"><FaCodeBranch className="text-brand-400" /> Engine Signature</h2>
+                <span className="text-xs bg-brand-500/10 text-brand-400 px-2 py-0.5 rounded border border-brand-500/20 font-bold uppercase tracking-wide">Auto-Compiler</span>
               </div>
               
               <div className="grid grid-cols-[1fr_1fr] gap-4 mb-6">
@@ -111,7 +111,7 @@ export default function CreateProblemPage() {
                     </div>
                     <span className="text-zinc-600 font-mono">:</span>
                     <div className="flex-shrink-0 w-32">
-                      <select value={param.type} onChange={e => handleParamChange(index, "type", e.target.value)} className="w-full bg-zinc-900 border border-zinc-700 text-zinc-300 text-xs rounded p-1.5 focus:border-orange-500 outline-none font-mono cursor-pointer">
+                      <select value={param.type} onChange={e => handleParamChange(index, "type", e.target.value)} className="w-full bg-zinc-900 border border-zinc-700 text-zinc-300 text-xs rounded p-1.5 focus:border-brand-500 outline-none font-mono cursor-pointer">
                         {SIGNATURE_TYPES.filter(t => t !== "void").map(type => <option key={type} value={type}>{type}</option>)}
                       </select>
                     </div>

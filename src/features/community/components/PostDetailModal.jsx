@@ -122,13 +122,13 @@ export default function PostDetailModal({
         
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-950/80 shrink-0">
           <div className="flex items-center gap-3">
-            <span className="text-orange-500 font-mono text-sm font-bold">#</span>
+            <span className="text-brand-400 font-mono text-sm font-bold">#</span>
             <SectionLabel>{post.tags?.[0] || 'General'}</SectionLabel>
             <span className="font-mono text-xs text-zinc-500 ml-1">{timeAgo(post.createdAt)}</span>
           </div>
           
           <div className="flex items-center gap-3">
-            {isOwn && <button onClick={handleDeletePost} className="flex items-center gap-1.5 px-3 py-1.5 rounded-md font-mono text-xs uppercase tracking-wide font-bold text-zinc-500 hover:text-orange-400 hover:bg-zinc-800 transition-colors">
+            {isOwn && <button onClick={handleDeletePost} className="flex items-center gap-1.5 px-3 py-1.5 rounded-md font-mono text-xs uppercase tracking-wide font-bold text-zinc-500 hover:text-brand-400 hover:bg-zinc-800 transition-colors">
                 <FaTrashAlt size={10} /> Delete
               </button>}
             <button onClick={onClose} className="w-8 h-8 rounded-md flex items-center justify-center text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800 border border-transparent hover:border-zinc-700 transition-all">
@@ -196,17 +196,17 @@ export default function PostDetailModal({
             {currentUser ? <div className="mb-8 flex gap-3 md:gap-4 items-start">
                 <Avatar name={currentUser.username || '?'} size={7} className="mt-1 shrink-0 hidden sm:flex" />
                 <div className="flex-1">
-                  <textarea value={commentText} onChange={e => setCommentText(e.target.value)} placeholder="Contribute to the discussion..." rows={3} maxLength={10000} className="w-full bg-zinc-950 text-zinc-200 border border-zinc-800 rounded-md p-3 text-sm focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 placeholder:text-zinc-600 transition-colors duration-200 resize-y" />
+                  <textarea value={commentText} onChange={e => setCommentText(e.target.value)} placeholder="Contribute to the discussion..." rows={3} maxLength={10000} className="w-full bg-zinc-950 text-zinc-200 border border-zinc-800 rounded-md p-3 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 placeholder:text-zinc-600 transition-colors duration-200 resize-y" />
                   <div className="flex items-center justify-between mt-2">
                     <span className="font-mono text-xs text-zinc-600">{commentText.length} / 10000</span>
-                    <button onClick={submitComment} disabled={!commentText.trim() || submitting} className="flex items-center gap-2 px-5 py-2 bg-orange-500 hover:bg-orange-500 disabled:opacity-50 disabled:cursor-not-allowed text-zinc-950 font-mono text-xs font-bold rounded-md transition-colors">
+                    <button onClick={submitComment} disabled={!commentText.trim() || submitting} className="flex items-center gap-2 px-5 py-2 bg-brand-500 hover:bg-brand-500 disabled:opacity-50 disabled:cursor-not-allowed text-zinc-950 font-mono text-xs font-bold rounded-md transition-colors">
                       <FaPaperPlane size={10} /> {submitting ? 'Transmitting...' : 'Post Reply'}
                     </button>
                   </div>
                 </div>
               </div> : <div className="mb-8 py-4 border border-zinc-800 border-dashed rounded-lg bg-zinc-900/30 text-center">
                 <p className="font-mono text-xs text-zinc-500">
-                  <a href="/login" className="text-orange-500 hover:text-orange-400 font-bold transition-colors">Log in</a>
+                  <a href="/login" className="text-brand-400 hover:text-brand-400 font-bold transition-colors">Log in</a>
                   {' '}to join the War Room discussion.
                 </p>
               </div>}

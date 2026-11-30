@@ -9,6 +9,6 @@
 .problem-description-markdown ol { list-style: decimal; }
 .problem-description-markdown :is(ul,ol) { margin: 0 0 1rem 1.5rem; }
 .problem-description-markdown li { margin-bottom: .4rem; }
-.problem-description-markdown a { color: #ffb54c; text-decoration: underline; }
+.problem-description-markdown a { color: #ff7b84; text-decoration: underline; }
 .problem-description-markdown table { width: 100%; border-collapse: collapse; }
 .problem-description-markdown :is(th,td) { padding: 8px 12px; border: 1px solid #474747; text-align: left; }

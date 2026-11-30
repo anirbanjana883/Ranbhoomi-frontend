@@ -87,7 +87,7 @@ export default function AppRoutes() {
         <Route element={<AccessGuard roles={['master']} />}>
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
         </Route>
-        <Route path="*" element={<EmptyState title="Page not found" description="This page may have moved, or the address may be incorrect." action={<Link className="text-orange-400 hover:underline" to="/">Back to home</Link>} />} />
+        <Route path="*" element={<EmptyState title="Page not found" description="This page may have moved, or the address may be incorrect." action={<Link className="text-brand-400 hover:underline" to="/">Back to home</Link>} />} />
       </Routes>
     </Suspense>;
 }

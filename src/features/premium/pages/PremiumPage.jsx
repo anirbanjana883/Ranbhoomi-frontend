@@ -11,7 +11,7 @@ export default function PremiumPage() {
     buy
   } = useCheckout();
   return <div className="mx-auto max-w-[1140px] px-5 py-12 sm:px-8 sm:py-16">
-    <header className="mx-auto mb-12 max-w-xl text-center"><p className="mb-3 text-xs font-medium uppercase tracking-wider text-orange-400">Ranbhoomi Premium</p><h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Invest in your next chapter.</h1><p className="mt-4 text-base leading-7 text-zinc-400">Start for free. Choose more tools and more practice when you’re ready.</p></header>
+    <header className="practice-intro mx-auto mb-12 text-center"><p className="mb-3 text-xs font-medium uppercase tracking-wider text-brand-400">Ranbhoomi Premium</p><h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Invest in your next chapter.</h1><p className="mt-4 text-base leading-7 text-zinc-400">Start for free. Choose more tools and more practice when you’re ready.</p></header>
     {error && <p role="alert" className="mb-6 rounded-lg border border-red-400/30 bg-red-400/10 p-4 text-sm text-red-300">{error}</p>}
     {message && <p role="status" className="mb-6 rounded-lg border border-emerald-400/30 bg-emerald-400/10 p-4 text-sm text-emerald-300">{message}</p>}
     <div className="grid gap-6 md:grid-cols-3">{plans.map(plan => <PlanCard key={plan.key} plan={plan} currentPlan={userData?.subscriptionPlan} pendingPlan={pendingPlan} onChoose={buy} />)}</div>

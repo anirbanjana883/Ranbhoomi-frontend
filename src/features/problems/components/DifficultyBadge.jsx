@@ -10,7 +10,7 @@ const DifficultyBadge = ({
       colorClasses = 'bg-yellow-900/20 text-yellow-400 border-yellow-600/50 ';
       break;
     case 'Hard':
-      colorClasses = 'bg-orange-900/20 text-orange-400 border-orange-600/50 ';
+      colorClasses = 'bg-brand-900/20 text-brand-400 border-brand-600/50 ';
       break;
     case 'Super Hard':
       colorClasses = 'bg-purple-900/20 text-purple-400 border-purple-600/50 ';

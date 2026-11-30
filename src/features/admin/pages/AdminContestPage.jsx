@@ -7,7 +7,7 @@ import API from "../../../api/axios.js";
 const LoadingSpinner = () => <div className="flex flex-col items-center justify-center min-h-screen bg-zinc-950 gap-4">
     <div className="relative w-12 h-12">
       <div className="absolute inset-0 border border-zinc-800 rounded-full" />
-      <div className="absolute inset-0 border-t-2 border-orange-600 rounded-full animate-spin" />
+      <div className="absolute inset-0 border-t-2 border-brand-600 rounded-full animate-spin" />
     </div>
     <p className="text-xs text-zinc-600 tracking-wide uppercase font-mono">Loading arenas…</p>
   </div>;
@@ -111,7 +111,7 @@ export default function AdminContestPage() {
           </button>
           <div className="hidden sm:block w-px h-5 bg-zinc-800 shrink-0" />
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-1 h-4 bg-orange-500 rounded-full shrink-0" />
+            <div className="w-1 h-4 bg-brand-500 rounded-full shrink-0" />
             <h1 className="text-sm font-bold text-zinc-100 tracking-tight truncate">
               Contest Management
             </h1>
@@ -132,7 +132,7 @@ export default function AdminContestPage() {
               {totalCount} TOTAL
             </span>
           </div>
-          <Link to="/admin/contests/create" className="flex items-center gap-2 px-3 py-2 bg-orange-500 hover:bg-orange-500 text-zinc-950 text-sm font-semibold rounded-lg transition-colors">
+          <Link to="/admin/contests/create" className="flex items-center gap-2 px-3 py-2 bg-brand-500 hover:bg-brand-500 text-zinc-950 text-sm font-semibold rounded-lg transition-colors">
             <FaPlus size={11} />
             <span className="hidden sm:inline">Create Contest</span>
           </Link>

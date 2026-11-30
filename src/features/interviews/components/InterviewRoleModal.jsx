@@ -64,7 +64,7 @@ function InterviewRoleModal({
     onClose();
   };
   if (!isOpen) return null;
-  const primaryButton = "w-full py-2.5 px-4 bg-orange-500 text-zinc-950 font-semibold rounded-md transition-colors duration-200 hover:bg-orange-500  flex justify-center items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed";
+  const primaryButton = "w-full py-2.5 px-4 bg-brand-500 text-zinc-950 font-semibold rounded-md transition-colors duration-200 hover:bg-brand-500  flex justify-center items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed";
   const secondaryButton = "w-full py-2.5 px-4 bg-zinc-800 border border-zinc-700 text-zinc-300 font-semibold rounded-md transition-colors duration-200 hover:bg-zinc-700 hover:text-white flex justify-center items-center gap-2";
   const renderContent = () => {
     switch (view) {
@@ -91,7 +91,7 @@ function InterviewRoleModal({
         return <div>
             <h3 className="text-sm font-semibold text-zinc-100 mb-2 tracking-tight">Share this Room Code:</h3>
             <div className="flex items-center p-1.5 pl-3 bg-zinc-950 border border-zinc-800 rounded-md mb-6">
-              <span className="text-orange-400 font-mono text-sm flex-grow truncate">{roomCode}</span>
+              <span className="text-brand-400 font-mono text-sm flex-grow truncate">{roomCode}</span>
               <button onClick={copyToClipboard} title="Copy Code" className="p-2 bg-zinc-800 rounded-md text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors">
                 {copied ? <FaCheck className="text-emerald-500" /> : <FaClipboard />}
               </button>
@@ -103,7 +103,7 @@ function InterviewRoleModal({
       case 'candidate':
         return <div>
             <h3 className="text-sm font-semibold text-zinc-100 mb-3 tracking-tight">Join an Existing Room</h3>
-            <input type="text" value={roomCode} onChange={e => setRoomCode(e.target.value)} placeholder="Paste Room ID or URL here" className="w-full p-2.5 bg-zinc-950 text-zinc-200 border border-zinc-800 rounded-md mb-5 text-sm focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 placeholder:text-zinc-600 font-mono" />
+            <input type="text" value={roomCode} onChange={e => setRoomCode(e.target.value)} placeholder="Paste Room ID or URL here" className="w-full p-2.5 bg-zinc-950 text-zinc-200 border border-zinc-800 rounded-md mb-5 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 placeholder:text-zinc-600 font-mono" />
             <button onClick={() => joinRoom(roomCode)} disabled={!roomCode.trim()} className={primaryButton}>
               Enter Workspace
             </button>

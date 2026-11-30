@@ -39,7 +39,7 @@ export default function NotesPanel({
           <span className="text-xs font-bold uppercase tracking-wide text-zinc-500 flex items-center gap-1.5">
             {isSaving ? <><div className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" /> Saving...</> : <><FaSave size={10} className="text-emerald-500" /> Saved Locally</>}
           </span>
-          <button onClick={clearNotes} disabled={!notes} className="text-zinc-500 hover:text-orange-500 disabled:opacity-30 transition-colors" title="Clear Notes">
+          <button onClick={clearNotes} disabled={!notes} className="text-zinc-500 hover:text-brand-400 disabled:opacity-30 transition-colors" title="Clear Notes">
             <FaTrash size={12} />
           </button>
         </div>
@@ -50,6 +50,6 @@ export default function NotesPanel({
       </p>
 
       
-      <textarea value={notes} onChange={handleNotesChange} placeholder="Write your thoughts here..." className="flex-grow w-full bg-zinc-900 border border-zinc-800 rounded-xl p-4 text-sm text-zinc-200 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/50 resize-none transition-colors custom-scrollbar  leading-relaxed" />
+      <textarea value={notes} onChange={handleNotesChange} placeholder="Write your thoughts here..." className="flex-grow w-full bg-zinc-900 border border-zinc-800 rounded-xl p-4 text-sm text-zinc-200 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50 resize-none transition-colors custom-scrollbar  leading-relaxed" />
     </div>;
 }

@@ -95,7 +95,7 @@ function CommentNode({
           {!isDeleted && <div className="flex items-center gap-4 flex-wrap mt-2">
               <VoteWidget score={score} userVote={comment.userVote || 0} onUp={() => onVote(comment._id, 'CommunityComment', 1)} onDown={() => onVote(comment._id, 'CommunityComment', -1)} vertical={false} />
 
-              {canReply && <button onClick={() => setShowReply(r => !r)} className="flex items-center gap-1.5 font-mono text-xs uppercase font-bold tracking-wider text-zinc-500 hover:text-orange-400 transition-colors">
+              {canReply && <button onClick={() => setShowReply(r => !r)} className="flex items-center gap-1.5 font-mono text-xs uppercase font-bold tracking-wider text-zinc-500 hover:text-brand-400 transition-colors">
                   <FaReply size={10} /> Reply
                 </button>}
 
@@ -104,14 +104,14 @@ function CommentNode({
                   {collapsed ? `Show ${children.length}` : `Hide`} {children.length === 1 ? 'reply' : 'replies'}
                 </button>}
 
-              {isOwn && <button onClick={handleDelete} className="flex items-center gap-1.5 font-mono text-xs uppercase font-bold tracking-wider text-zinc-500 hover:text-orange-500 transition-colors ml-auto">
+              {isOwn && <button onClick={handleDelete} className="flex items-center gap-1.5 font-mono text-xs uppercase font-bold tracking-wider text-zinc-500 hover:text-brand-400 transition-colors ml-auto">
                   <FaTrashAlt size={10} /> Delete
                 </button>}
             </div>}
 
           
           {showReply && !isDeleted && <div className="mt-4 mb-2">
-              <textarea autoFocus value={replyText} onChange={e => setReplyText(e.target.value)} placeholder="Write your response..." rows={2} maxLength={2000} className="w-full bg-zinc-950 text-zinc-200 border border-zinc-800 rounded-md p-3 text-sm focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 placeholder:text-zinc-600 transition-colors duration-200 resize-y" />
+              <textarea autoFocus value={replyText} onChange={e => setReplyText(e.target.value)} placeholder="Write your response..." rows={2} maxLength={2000} className="w-full bg-zinc-950 text-zinc-200 border border-zinc-800 rounded-md p-3 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 placeholder:text-zinc-600 transition-colors duration-200 resize-y" />
               <div className="flex items-center justify-end gap-3 mt-2">
                 <button onClick={() => {
               setShowReply(false);
@@ -119,7 +119,7 @@ function CommentNode({
             }} className="font-mono text-xs font-bold text-zinc-500 hover:text-zinc-300 transition-colors">
                   Cancel
                 </button>
-                <button onClick={submitReply} disabled={!replyText.trim() || submitting} className="flex items-center gap-2 px-4 py-1.5 bg-orange-500 hover:bg-orange-500 disabled:opacity-50 disabled:cursor-not-allowed text-zinc-950 font-mono text-xs font-bold rounded-md transition-colors">
+                <button onClick={submitReply} disabled={!replyText.trim() || submitting} className="flex items-center gap-2 px-4 py-1.5 bg-brand-500 hover:bg-brand-500 disabled:opacity-50 disabled:cursor-not-allowed text-zinc-950 font-mono text-xs font-bold rounded-md transition-colors">
                   <FaPaperPlane size={10} /> {submitting ? 'Posting...' : 'Reply'}
                 </button>
               </div>
@@ -133,7 +133,7 @@ function CommentNode({
         </div>}
 
       
-      {!collapsed && comment.hasMoreReplies && <button onClick={loadSubtree} disabled={loadingMore} className="mt-3 ml-2 font-mono text-xs font-bold text-orange-500 hover:text-orange-400 transition-colors disabled:opacity-50 flex items-center gap-2">
+      {!collapsed && comment.hasMoreReplies && <button onClick={loadSubtree} disabled={loadingMore} className="mt-3 ml-2 font-mono text-xs font-bold text-brand-400 hover:text-brand-400 transition-colors disabled:opacity-50 flex items-center gap-2">
           {loadingMore ? 'Loading data...' : `↳ Load ${comment.replyCount || 'more'} replies`}
         </button>}
     </div>;

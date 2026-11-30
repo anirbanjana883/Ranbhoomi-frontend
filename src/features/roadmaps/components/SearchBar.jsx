@@ -63,7 +63,7 @@ export default function SearchBar({
   }, [setSearchFocused]);
   const showDropdown = searchFocused && searchQuery.length >= 2;
   return <div className="relative" ref={wrapperRef}>
-      <div className={`flex items-center bg-zinc-900 border rounded-lg transition-all duration-200 ${searchFocused ? 'border-orange-600 ring-1 ring-zinc-700' : 'border-zinc-800'}`}>
+      <div className={`flex items-center bg-zinc-900 border rounded-lg transition-all duration-200 ${searchFocused ? 'border-brand-600 ring-1 ring-zinc-700' : 'border-zinc-800'}`}>
         <FaSearch className="ml-3 text-zinc-500 shrink-0" size={12} />
         <input type="text" placeholder="Search topics, sub-topics, problems…" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} onFocus={() => setSearchFocused(true)} className="bg-transparent text-sm text-zinc-200 px-3 py-2.5 w-56 sm:w-80 focus:outline-none placeholder:text-zinc-600" />
         {searchQuery && <button onClick={() => {

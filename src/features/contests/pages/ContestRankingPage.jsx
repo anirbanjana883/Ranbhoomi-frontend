@@ -4,7 +4,7 @@ import { toast } from 'react-hot-toast';
 import { FaArrowLeft, FaTrophy, FaMedal, FaCrown, FaLock, FaCircle } from 'react-icons/fa';
 import API from "../../../api/axios.js";
 const LoadingSpinner = () => <div className="flex flex-col items-center justify-center h-screen bg-zinc-950 space-y-4">
-        <div className="w-12 h-12 border-4 border-zinc-800 border-t-orange-600 rounded-full animate-spin"></div>
+        <div className="w-12 h-12 border-4 border-zinc-800 border-t-brand-600 rounded-full animate-spin"></div>
         <p className="text-zinc-500 font-mono text-xs uppercase tracking-wide font-bold animate-pulse">
             Calculating Standings...
         </p>
@@ -49,7 +49,7 @@ const RankingPodium = ({
   return <div className="flex justify-center items-end max-w-2xl mx-auto mb-10 pt-8 px-4 gap-2 sm:gap-4">
             <PodiumStand rank={2} user={second?.user} score={second?.totalScore} height="mt-8" color="border-zinc-300" glow="" bgGradient="bg-zinc-900  " />
             <PodiumStand rank={1} user={first?.user} score={first?.totalScore} height="mt-0" color="border-amber-400" glow="" bgGradient="bg-zinc-900  " />
-            <PodiumStand rank={3} user={third?.user} score={third?.totalScore} height="mt-12" color="border-orange-500" glow="" bgGradient="bg-zinc-900  " />
+            <PodiumStand rank={3} user={third?.user} score={third?.totalScore} height="mt-12" color="border-brand-500" glow="" bgGradient="bg-zinc-900  " />
         </div>;
 };
 const RankRow = ({
@@ -62,9 +62,9 @@ const RankRow = ({
     totalPenalty
   } = rankEntry;
   if (!user || typeof user !== 'object') {
-    return <tr className="border-b border-zinc-800/50 bg-orange-500/5">
+    return <tr className="border-b border-zinc-800/50 bg-brand-500/5">
                 <td className="px-6 py-4 text-center text-xs font-mono text-zinc-500">#{rankIndex + 1}</td>
-                <td className="px-6 py-4 text-orange-400 italic text-sm font-medium">Anonymous User</td>
+                <td className="px-6 py-4 text-brand-400 italic text-sm font-medium">Anonymous User</td>
                 <td className="px-6 py-4 text-center font-mono text-zinc-300">{totalScore}</td>
                 <td className="px-6 py-4 text-center font-mono text-zinc-500">-</td>
             </tr>;
@@ -73,14 +73,14 @@ const RankRow = ({
   const minutes = Math.floor(totalPenalty % 60).toString().padStart(2, '0');
   const seconds = Math.floor(totalPenalty * 60 % 60).toString().padStart(2, '0');
   const penaltyTime = `${hours}:${minutes}:${seconds}`;
-  let rankDisplay = rankIndex === 0 ? <FaTrophy className="text-amber-400 inline " size={16} /> : rankIndex === 1 ? <FaMedal className="text-zinc-300 inline" size={16} /> : rankIndex === 2 ? <FaMedal className="text-orange-500 inline" size={16} /> : <span className="text-zinc-500 font-bold">#{rankIndex + 1}</span>;
+  let rankDisplay = rankIndex === 0 ? <FaTrophy className="text-amber-400 inline " size={16} /> : rankIndex === 1 ? <FaMedal className="text-zinc-300 inline" size={16} /> : rankIndex === 2 ? <FaMedal className="text-brand-400 inline" size={16} /> : <span className="text-zinc-500 font-bold">#{rankIndex + 1}</span>;
   return <tr className="border-b border-zinc-800/60 hover:bg-zinc-800/30 transition-colors group">
             <td className="px-6 py-4 text-center text-sm font-mono">{rankDisplay}</td>
             <td className="px-6 py-4 align-middle">
                 <Link to={user.username ? `/profile/${user.username}` : '#'} className="flex items-center gap-3 w-fit">
-                    <img src={user.photoUrl || `https://api.dicebear.com/8.x/lorelei/svg?seed=${user.username || 'unknown'}`} alt={user.username || 'User'} className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-zinc-700 group-hover:border-orange-500 transition-colors bg-zinc-950 object-cover" />
+                    <img src={user.photoUrl || `https://api.dicebear.com/8.x/lorelei/svg?seed=${user.username || 'unknown'}`} alt={user.username || 'User'} className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-zinc-700 group-hover:border-brand-500 transition-colors bg-zinc-950 object-cover" />
                     <div className="flex flex-col">
-                        <span className="font-bold text-zinc-200 group-hover:text-orange-400 transition-colors text-sm">
+                        <span className="font-bold text-zinc-200 group-hover:text-brand-400 transition-colors text-sm">
                             {user.name || user.username || "Unknown User"}
                         </span>
                         <span className="text-xs text-zinc-500 font-mono tracking-wide">
@@ -154,7 +154,7 @@ export default function ContestRankingPage() {
   } = rankingData;
   const isPrivate = (contest.visibility || "").toUpperCase() === "PRIVATE";
   const isLive = !contest.isRankingsFinalized;
-  return <div className="h-screen flex flex-col bg-zinc-950 text-zinc-300 font-sans selection:bg-orange-500/30 overflow-hidden">
+  return <div className="h-screen flex flex-col bg-zinc-950 text-zinc-300 font-sans selection:bg-brand-500/30 overflow-hidden">
             
             
             <header className="shrink-0 h-16 px-4 sm:px-6 lg:px-8 bg-zinc-950 border-b border-zinc-800 z-20 flex items-center justify-between ">

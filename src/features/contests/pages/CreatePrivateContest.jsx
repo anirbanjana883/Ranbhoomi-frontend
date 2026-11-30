@@ -26,7 +26,7 @@ function CreatePrivateContest() {
   } = useCreatePrivateContestState();
   return <>
       
-      <button onClick={() => navigate("/contests")} className="fixed top-24 left-4 z-40 text-orange-500 font-bold bg-zinc-950/80 px-4 py-2 rounded-full border border-orange-600/50 hover:text-orange-400 flex items-center gap-2">
+      <button onClick={() => navigate("/contests")} className="fixed top-24 left-4 z-40 text-brand-400 font-bold bg-zinc-950/80 px-4 py-2 rounded-full border border-brand-600/50 hover:text-brand-400 flex items-center gap-2">
         <FaArrowLeft /> <span className="hidden sm:inline">Back</span>
       </button>
 

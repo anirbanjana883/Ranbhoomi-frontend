@@ -5,31 +5,31 @@ export default function DashboardHeader({
 }) {
   return <div className="overflow-x-auto">
         <table className="w-full text-left min-w-[700px]">
-          <thead className="border-b border-orange-600/30 bg-zinc-950/20">
+          <thead className="border-b border-brand-600/30 bg-zinc-950/20">
             {" "}
             
             <tr>
               
-              <th className="p-3 text-base text-orange-400 ">
+              <th className="p-3 text-base text-brand-400 ">
                 User
               </th>
-              <th className="p-3 text-base text-orange-400 ">
+              <th className="p-3 text-base text-brand-400 ">
                 Email
               </th>
-              <th className="p-3 text-base text-orange-400  text-center">
+              <th className="p-3 text-base text-brand-400  text-center">
                 Current Role
               </th>
-              <th className="p-3 text-base text-orange-400  text-center">
+              <th className="p-3 text-base text-brand-400  text-center">
                 Actions
               </th>
             </tr>
           </thead>
           <tbody>
-            {users.map(user => <tr key={user._id} className="border-t border-orange-600/20 hover:bg-orange-900/10 transition-colors">
+            {users.map(user => <tr key={user._id} className="border-t border-brand-600/20 hover:bg-brand-900/10 transition-colors">
                 <td className="p-3 flex items-center gap-2.5">
                   {" "}
                   
-                  <img src={user.photoUrl || `https://api.dicebear.com/8.x/lorelei/svg?seed=${user.username}`} alt="" className="w-9 h-9 rounded-full object-cover border border-orange-700/50" />{" "}
+                  <img src={user.photoUrl || `https://api.dicebear.com/8.x/lorelei/svg?seed=${user.username}`} alt="" className="w-9 h-9 rounded-full object-cover border border-brand-700/50" />{" "}
                   
                   <div>
                     <p className="text-white font-medium text-sm">
@@ -55,7 +55,7 @@ export default function DashboardHeader({
                   
                   {user.role === "user" ? <button onClick={() => onRoleChange(user._id, "admin")} className="px-2.5 py-1 bg-green-600/20 text-green-400 rounded text-xs border border-green-600/50  hover:bg-green-600/40 hover:text-white  transition-all transform hover:scale-105" title="Promote to Admin">
                       Make Admin
-                    </button> : <button onClick={() => onRoleChange(user._id, "user")} className="px-2.5 py-1 bg-orange-600/20 text-orange-400 rounded text-xs border border-orange-600/50  hover:bg-orange-600/40 hover:text-white  transition-all transform hover:scale-105" title="Demote to User">
+                    </button> : <button onClick={() => onRoleChange(user._id, "user")} className="px-2.5 py-1 bg-brand-600/20 text-brand-400 rounded text-xs border border-brand-600/50  hover:bg-brand-600/40 hover:text-white  transition-all transform hover:scale-105" title="Demote to User">
                       Remove Admin
                     </button>}
                 </td>

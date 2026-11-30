@@ -56,7 +56,7 @@ export default function ScrollableContentArea({
             <div className="pt-6 border-t border-zinc-800/60 flex flex-wrap gap-3">
               
               
-              {!contest.isRegistered && contestStatus !== 'past' && <button onClick={onRegisterClick} disabled={isRegistering} className="inline-flex items-center gap-2 px-8 py-3 bg-orange-500 text-zinc-950 font-semibold rounded-md hover:bg-orange-500 transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed ">
+              {!contest.isRegistered && contestStatus !== 'past' && <button onClick={onRegisterClick} disabled={isRegistering} className="inline-flex items-center gap-2 px-8 py-3 bg-brand-500 text-zinc-950 font-semibold rounded-md hover:bg-brand-500 transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed ">
                   {isRegistering ? 'Processing…' : isPrivateContest ? 'Unlock & Join Arena' : 'Register for Arena'}
                   {!isRegistering && <FaChevronRight size={10} />}
                 </button>}
@@ -73,7 +73,7 @@ export default function ScrollableContentArea({
 
               
               {contest.isRegistered && contestStatus === 'live' && <>
-                  <button onClick={() => navigate(`/contest/${contest.slug}/problem/${contest.problems[0]?.problem?.slug}`)} className="inline-flex items-center gap-2 px-8 py-3 bg-orange-500 text-zinc-950 font-semibold rounded-md hover:bg-orange-500 transition-colors text-sm  animate-pulse">
+                  <button onClick={() => navigate(`/contest/${contest.slug}/problem/${contest.problems[0]?.problem?.slug}`)} className="inline-flex items-center gap-2 px-8 py-3 bg-brand-500 text-zinc-950 font-semibold rounded-md hover:bg-brand-500 transition-colors text-sm  animate-pulse">
                     <FaFire size={14} /> Enter Arena Now
                   </button>
                   <button onClick={() => navigate(`/contest/${contest.slug}/ranking`)} className="inline-flex items-center gap-2 px-6 py-3 bg-zinc-800 border border-zinc-700 text-zinc-300 hover:bg-zinc-700 hover:text-white font-medium rounded-md transition-colors text-sm ">
@@ -128,7 +128,7 @@ export default function ScrollableContentArea({
                         <td className="px-6 py-4">
                           {hideDetailsForHype ? <span className="flex items-center gap-2 text-zinc-500 text-sm font-medium italic">
                               <FaEyeSlash size={12} className="text-zinc-600" /> Hidden until start time
-                            </span> : contestStatus === 'live' || contestStatus === 'past' ? <Link to={`/contest/${contest.slug}/problem/${problem.slug}`} className="text-sm font-semibold text-zinc-200 hover:text-orange-400 transition-colors">
+                            </span> : contestStatus === 'live' || contestStatus === 'past' ? <Link to={`/contest/${contest.slug}/problem/${problem.slug}`} className="text-sm font-semibold text-zinc-200 hover:text-brand-400 transition-colors">
                               {problem.title}
                             </Link> : <span className="text-sm font-medium text-zinc-400">{problem.title}</span>}
                         </td>

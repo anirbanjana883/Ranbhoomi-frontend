@@ -9,14 +9,14 @@ const TabButton = ({
   isActive,
   onClick
 }) => <button onClick={onClick} className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors duration-200
-      ${isActive ? "text-orange-400 border-orange-500" : "text-zinc-500 border-transparent hover:text-zinc-300 hover:border-zinc-700"}`}>
+      ${isActive ? "text-brand-400 border-brand-500" : "text-zinc-500 border-transparent hover:text-zinc-300 hover:border-zinc-700"}`}>
     {label}
   </button>;
 const SubmissionRow = ({
   submission
 }) => {
   const isAccepted = submission.status === "Accepted";
-  const statusColor = isAccepted ? "text-emerald-400" : "text-orange-400";
+  const statusColor = isAccepted ? "text-emerald-400" : "text-brand-400";
   const statusIcon = isAccepted ? <FaCheckCircle /> : <FaTimesCircle />;
   return <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-3.5 
                  bg-zinc-900 border border-zinc-800 rounded-lg mb-2.5 

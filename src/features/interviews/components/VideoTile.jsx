@@ -35,8 +35,8 @@ const VideoTile = ({
       </div>
 
       
-      {isMuted && <div className="absolute top-2 right-2 p-1.5 rounded-md bg-orange-500/10 border border-orange-500/20  z-10 ">
-          <FaMicrophoneSlash className="text-orange-500 text-xs" />
+      {isMuted && <div className="absolute top-2 right-2 p-1.5 rounded-md bg-brand-500/10 border border-brand-500/20  z-10 ">
+          <FaMicrophoneSlash className="text-brand-400 text-xs" />
         </div>}
     </div>;
 };

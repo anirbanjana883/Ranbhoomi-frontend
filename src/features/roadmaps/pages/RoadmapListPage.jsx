@@ -1,10 +1,11 @@
+import PageIntro from '../../../shared/ui/PageIntro';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { FaArrowLeft, FaMap, FaFire, FaCalendarAlt, FaChevronRight, FaTerminal, FaDatabase, FaCodeBranch } from 'react-icons/fa';
 import API from "../../../api/axios.js";
 const LoadingSpinner = () => <div className="flex flex-col items-center justify-center h-screen bg-zinc-950 space-y-4">
-    <div className="w-12 h-12 border-4 border-zinc-800 border-t-orange-600 rounded-full animate-spin"></div>
+    <div className="w-12 h-12 border-4 border-zinc-800 border-t-brand-600 rounded-full animate-spin"></div>
     <p className="text-zinc-500 font-mono text-xs uppercase tracking-wide font-bold animate-pulse">
       Loading Paths...
     </p>
@@ -54,16 +55,16 @@ const RoadmapCard = ({
       });
     }
   };
-  const btnClass = type === 'live' ? 'bg-orange-500 text-zinc-950 hover:bg-orange-500 ' : 'bg-zinc-800 border border-zinc-700 text-zinc-300 hover:bg-zinc-700 hover:text-white';
+  const btnClass = type === 'live' ? 'bg-brand-500 text-zinc-950 hover:bg-brand-500 ' : 'bg-zinc-800 border border-zinc-700 text-zinc-300 hover:bg-zinc-700 hover:text-white';
   const btnText = type === 'live' ? 'Start Path' : 'Notify Me';
   return <div onClick={handleClick} className="group bg-zinc-900 border border-zinc-800 rounded-xl p-5 flex flex-col justify-between cursor-pointer transition-colors duration-200 hover:border-zinc-700 hover:bg-zinc-800/50 ">
       <div>
         <div className="flex justify-between items-start gap-4 mb-3">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-md bg-zinc-800 border border-zinc-700 text-zinc-400 group-hover:text-orange-400 transition-colors">
+            <div className="p-2 rounded-md bg-zinc-800 border border-zinc-700 text-zinc-400 group-hover:text-brand-400 transition-colors">
               {roadmap.icon || <FaMap size={14} />}
             </div>
-            <h3 className="text-lg font-bold text-zinc-100 leading-tight group-hover:text-orange-400 transition-colors line-clamp-1">
+            <h3 className="text-lg font-bold text-zinc-100 leading-tight group-hover:text-brand-400 transition-colors line-clamp-1">
               {roadmap.title}
             </h3>
           </div>
@@ -135,7 +136,7 @@ export default function RoadmapListPage() {
     fetchLiveRoadmaps();
   }, []);
   if (loading) return <LoadingSpinner />;
-  return <div className="h-screen flex flex-col bg-zinc-950 text-zinc-300 font-sans selection:bg-orange-500/30 overflow-hidden">
+  return <div className="h-screen flex flex-col bg-zinc-950 text-zinc-300 font-sans selection:bg-brand-500/30 overflow-hidden">
 
       
       <header className="shrink-0 h-16 px-4 sm:px-6 lg:px-8 bg-zinc-950 border-b border-zinc-800 z-20 flex items-center justify-between ">
@@ -153,7 +154,7 @@ export default function RoadmapListPage() {
             <h1 className="text-sm sm:text-base font-bold text-zinc-100 tracking-tight leading-none truncate">
               Learning Paths
             </h1>
-            <p className="text-xs uppercase tracking-wide font-bold text-orange-500 leading-none mt-1 hidden sm:block">
+            <p className="text-xs uppercase tracking-wide font-bold text-brand-400 leading-none mt-1 hidden sm:block">
               Master the Craft
             </p>
           </div>
@@ -180,7 +181,7 @@ export default function RoadmapListPage() {
 
       
       <main className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-4 sm:p-6 lg:p-8">
-        <div className="max-w-[1400px] mx-auto space-y-10">
+        <div className="max-w-[1400px] mx-auto space-y-10"><PageIntro eyebrow="DIRECTION > RANDOM GRINDING" title="Big goals. A clear way forward." description="Pick a path, build your foundations, and turn one good session into lasting progress." />
 
           
           {liveRoadmaps.length > 0 && <section>

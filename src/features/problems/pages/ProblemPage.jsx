@@ -45,7 +45,7 @@ function ProblemPage() {
       </div>;
   const actionBtnStyle = "flex items-center gap-2 px-4 py-1.5 rounded-md font-semibold text-xs transition-colors duration-200 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed";
   const runBtnStyle = `${actionBtnStyle} bg-zinc-800 text-zinc-300 border border-zinc-700 hover:bg-zinc-700 hover:text-white`;
-  const submitBtnStyle = `${actionBtnStyle} bg-orange-500 text-zinc-950 border border-transparent hover:bg-orange-500 `;
+  const submitBtnStyle = `${actionBtnStyle} bg-brand-500 text-zinc-950 border border-transparent hover:bg-brand-500 `;
   return <div ref={containerRef} className="coding-workspace flex flex-col h-screen bg-zinc-950 text-zinc-300 overflow-hidden font-sans">
       
       <TopNavbar navigate={navigate} problem={problem} handleRun={handleRun} isRunning={isRunning} isSubmitting={isSubmitting} runBtnStyle={runBtnStyle} runStatusText={runStatusText} handleSubmit={handleSubmit} submitBtnStyle={submitBtnStyle} setShowAI={setShowAI} showAI={showAI} />
@@ -61,7 +61,7 @@ function ProblemPage() {
 
         
         <div onMouseDown={handleMouseDownHorizontal} className="workspace-divider w-2 h-full cursor-col-resize flex flex-col justify-center items-center group z-10 hover:bg-zinc-800/50 rounded transition-colors" title="Drag to resize panels">
-          <div className="h-8 w-[3px] bg-zinc-700 rounded-full group-hover:bg-orange-500 transition-colors"></div>
+          <div className="h-8 w-[3px] bg-zinc-700 rounded-full group-hover:bg-brand-500 transition-colors"></div>
         </div>
 
         

@@ -31,6 +31,6 @@ export default function SignUp() {
       <SubmitButton busy={busy}>Create account</SubmitButton>
     </form>
     <GoogleSignIn onClick={google} busy={busy} />
-    <p className="mt-6 text-center text-sm text-zinc-400">Already have an account? <Link to="/login" className="font-medium text-orange-300 hover:underline">Sign in</Link></p>
+    <p className="mt-6 text-center text-sm text-zinc-400">Already have an account? <Link to="/login" className="font-medium text-brand-300 hover:underline">Sign in</Link></p>
   </AuthLayout>;
 }

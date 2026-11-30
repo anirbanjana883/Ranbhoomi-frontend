@@ -11,7 +11,7 @@ const DIFF_STYLES = {
   Basic: 'text-cyan-400 border-cyan-500/20 bg-cyan-500/10',
   Easy: 'text-emerald-400 border-emerald-500/20 bg-emerald-500/10',
   Medium: 'text-amber-400 border-amber-500/20 bg-amber-500/10',
-  Hard: 'text-orange-400 border-orange-500/20 bg-orange-500/10'
+  Hard: 'text-brand-400 border-brand-500/20 bg-brand-500/10'
 };
 function IconBtn({
   onClick,
@@ -20,7 +20,7 @@ function IconBtn({
   blue,
   className = ''
 }) {
-  const color = danger ? 'text-zinc-500 hover:text-orange-400 hover:bg-orange-500/10' : blue ? 'text-zinc-500 hover:text-blue-400 hover:bg-blue-500/10' : 'text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800';
+  const color = danger ? 'text-zinc-500 hover:text-brand-400 hover:bg-brand-500/10' : blue ? 'text-zinc-500 hover:text-blue-400 hover:bg-blue-500/10' : 'text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800';
   return <button onClick={onClick} className={`w-7 h-7 flex items-center justify-center rounded-md transition-colors ${color} ${className}`}>
       {children}
     </button>;
@@ -34,7 +34,7 @@ function Field({
       {children}
     </div>;
 }
-const inputCls = 'w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2.5 text-sm text-zinc-200 ' + 'focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/30 ' + 'placeholder:text-zinc-600 transition-colors';
+const inputCls = 'w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2.5 text-sm text-zinc-200 ' + 'focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/30 ' + 'placeholder:text-zinc-600 transition-colors';
 export default function RoadmapAdminPage() {
   const navigate = useNavigate();
   const [roadmaps, setRoadmaps] = useState([]);
@@ -182,11 +182,11 @@ export default function RoadmapAdminPage() {
           
           <div className="shrink-0 h-14 px-4 border-b border-zinc-800 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-1 h-5 bg-orange-500 rounded-full" />
+              <div className="w-1 h-5 bg-brand-500 rounded-full" />
               <h2 className="text-sm font-bold text-zinc-100 tracking-tight">Roadmap CMS</h2>
             </div>
             <div className="flex items-center gap-1.5">
-              <button onClick={() => openModal('add', 'roadmap')} className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-orange-400 bg-orange-600/10 border border-orange-500/20 rounded-lg hover:bg-orange-500 hover:text-zinc-950 transition-colors">
+              <button onClick={() => openModal('add', 'roadmap')} className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-brand-400 bg-brand-600/10 border border-brand-500/20 rounded-lg hover:bg-brand-500 hover:text-zinc-950 transition-colors">
                 <FaPlus size={9} /> New
               </button>
               <button className="lg:hidden w-7 h-7 flex items-center justify-center rounded-md text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800 transition-colors" onClick={() => setSidebarOpen(false)}>
@@ -206,7 +206,7 @@ export default function RoadmapAdminPage() {
               </div> : roadmaps.map(rm => {
             const isActive = selectedId === rm.roadmapId;
             return <div key={rm.roadmapId} onClick={() => selectRoadmap(rm.roadmapId)} className={`group flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer transition-colors ${isActive ? 'bg-zinc-800 border border-zinc-700' : 'hover:bg-zinc-900 border border-transparent'}`}>
-                  <div className={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 transition-colors ${isActive ? 'bg-orange-600/20 text-orange-400' : 'bg-zinc-800 text-zinc-600 group-hover:text-zinc-400'}`}>
+                  <div className={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 transition-colors ${isActive ? 'bg-brand-600/20 text-brand-400' : 'bg-zinc-800 text-zinc-600 group-hover:text-zinc-400'}`}>
                     <FaMap size={11} />
                   </div>
                   <div className="min-w-0">

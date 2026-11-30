@@ -93,8 +93,8 @@ export default function NoteModal({
 
           
           <button onClick={() => save('')} disabled={saving || !initialNote} title="Delete saved note" className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-zinc-500
-                       hover:text-orange-400 hover:bg-orange-500/10 border border-transparent
-                       hover:border-orange-500/20 transition-colors
+                       hover:text-brand-400 hover:bg-brand-500/10 border border-transparent
+                       hover:border-brand-500/20 transition-colors
                        disabled:opacity-30 disabled:cursor-not-allowed">
             <FaTrashAlt size={11} />
             <span className="hidden sm:inline">Delete Note</span>

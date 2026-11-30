@@ -22,7 +22,7 @@ export default function EditContestPage() {
     saving
   } = useEditContestState();
   if (loading) return <LoadingSpinner />;
-  return <div className="min-h-screen bg-zinc-950 text-zinc-300 font-sans selection:bg-orange-500/30">
+  return <div className="min-h-screen bg-zinc-950 text-zinc-300 font-sans selection:bg-brand-500/30">
       
       
       

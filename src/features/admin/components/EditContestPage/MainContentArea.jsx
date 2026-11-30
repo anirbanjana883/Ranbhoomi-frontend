@@ -91,13 +91,13 @@ export default function MainContentArea({
                 </h2>
                 
                 {loadingProblems ? <div className="flex-1 flex flex-col items-center justify-center text-zinc-500">
-                    <div className="w-6 h-6 border-2 border-zinc-700 border-t-orange-500 rounded-full animate-spin mb-3"></div>
+                    <div className="w-6 h-6 border-2 border-zinc-700 border-t-brand-500 rounded-full animate-spin mb-3"></div>
                     <span className="text-xs font-medium uppercase tracking-wide">Loading DB...</span>
                   </div> : <ProblemSelector allProblems={allProblems} selectedProblems={selectedProblems} onAdd={handleAddProblem} onRemove={handleRemoveProblem} />}
               </div>
 
               
-              <button type="submit" disabled={saving || loadingProblems} className="w-full flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-500 text-zinc-950 font-semibold rounded-xl py-4 transition-colors  disabled:opacity-50 disabled:cursor-not-allowed text-base">
+              <button type="submit" disabled={saving || loadingProblems} className="w-full flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-500 text-zinc-950 font-semibold rounded-xl py-4 transition-colors  disabled:opacity-50 disabled:cursor-not-allowed text-base">
                 {saving ? <>
                     <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
                     Saving Changes...

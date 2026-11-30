@@ -1,0 +1,14 @@
+.problem-description-markdown { color: #d4d4d4; font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+.problem-description-markdown p { margin-bottom: 1rem; white-space: pre-wrap; }
+.problem-description-markdown :is(h1,h2,h3) { color: #f2f2f2; font-weight: 600; margin: 1.5rem 0 .75rem; }
+.problem-description-markdown strong { color: #f2f2f2; font-weight: 600; }
+.problem-description-markdown code { padding: .15em .4em; background: #333; border-radius: 4px; font-size: .9em; }
+.problem-description-markdown pre { padding: 16px; background: #202020; border: 1px solid #3a3a3a; border-radius: 8px; overflow-x: auto; }
+.problem-description-markdown pre code { padding: 0; background: transparent; }
+.problem-description-markdown ul { list-style: disc; }
+.problem-description-markdown ol { list-style: decimal; }
+.problem-description-markdown :is(ul,ol) { margin: 0 0 1rem 1.5rem; }
+.problem-description-markdown li { margin-bottom: .4rem; }
+.problem-description-markdown a { color: #ffb54c; text-decoration: underline; }
+.problem-description-markdown table { width: 100%; border-collapse: collapse; }
+.problem-description-markdown :is(th,td) { padding: 8px 12px; border: 1px solid #474747; text-align: left; }

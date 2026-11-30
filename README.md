@@ -1,272 +1,111 @@
-# 🏹 Ranbhoomi – Scalable Competitive Programming & Interview Platform (Frontend)
+# Ranbhoomi frontend
 
-**Ranbhoomi** is a high-performance, production-grade frontend for a comprehensive **competitive programming** and **real-time interview preparation** platform.
+React 19, Vite, Tailwind CSS, Redux Toolkit, CodeMirror, Socket.IO, and tldraw.
+The interface uses matte neutral surfaces, readable text, and orange accents.
 
-Built for **speed, scalability, and real-time collaboration**, the frontend leverages **React 19**, **Vite 7**, and **Tailwind CSS v4** to deliver a seamless experience across complex interactive interfaces.
+## Run locally
 
----
+Use Node.js 22.14 or newer. From this directory:
 
-## 🛠️ Tech Stack & Dependencies
-
-### 🔹 Core
-- **React 19**
-- **Vite 7**
-
-### 🔹 State Management
-- **Redux Toolkit v2**
-
-### 🔹 Routing
-- **React Router v7**
-
-### 🔹 Styling & Animation
-- **Tailwind CSS v4**
-- **Framer Motion**
-
-### 🔹 Code Editor
-- **CodeMirror 6**
-  - Multi-language support (C++, Java, Python, JavaScript)
-  - Multiple themes (Dracula, VSCode, GitHub)
-
-### 🔹 Real-Time
-- **Socket.IO Client v4**
-- **WebRTC**
-
-### 🔹 Whiteboard
-- **tldraw**
-
-### 🔹 Data Visualization
-- **Recharts**
-- **react-calendar-heatmap**
-
-### 🔹 Markdown Rendering
-- **react-markdown**
-- **remark-gfm**
-- **DOMPurify**
-
-### 🔹 Auth & Backend Integration
-- **Firebase v12 (Google OAuth)**
-- **Axios**
-
----
-
-## 🚀 Key Features
-
----
-
-### 💻 Advanced Problem Solving Engine
-
-- **CodeMirror 6 Integration**
-  - Supports multiple programming languages
-  - Theme switching (Dracula, GitHub, VSCode)
-
-- **Split-Pane Layout**
-  - Resizable panels for:
-    - Problem description
-    - Code editor
-    - Console / output
-
-- **Rich Markdown Rendering**
-  - Problems rendered using `react-markdown`
-  - Sanitized using `DOMPurify` to prevent XSS
-
-- **Activity Graph**
-  - GitHub-style streak tracking
-  - Powered by `react-calendar-heatmap`
-
----
-
-### 🎙️ Real-Time Interview Environment
-
-- **WebRTC-powered Video Calls**
-  - Floating & draggable video tiles
-  - Optimized for low latency
-
-- **Synchronized Code Editor**
-  - Live pair programming
-  - Real-time cursor & code sync via Socket.IO
-
-- **Infinite Whiteboard**
-  - Real-time collaborative sketching
-  - Powered by `tldraw`
-
-- **Dynamic Tab Synchronization**
-  - Editor tabs and language selections synced across peers
-
----
-
-### 🏆 Contest Arena
-
-- **Live Countdown Timers**
-  - Server-time synced using `date-fns`
-
-- **Dynamic Real-Time Leaderboards**
-  - Auto-updating ranks during contests
-
-- **Contest Rating Graphs**
-  - User progress & performance analytics
-  - Visualized using `Recharts`
-
----
-
-### 🤖 Context-Aware AI Assistant
-
-- **Gemini-powered AI Chat Panel**
-  - Embedded directly inside the coding environment
-
-- **Context Awareness**
-  - Understands:
-    - Current problem
-    - User’s code
-    - Language & constraints
-
-- **Premium Lock**
-  - Feature gating based on subscription quota
-  - Clean UI-based access control
-
----
-
-### 🔐 Secure & Dynamic Routing
-
-- **Role-Based Access Control (RBAC)**
-  - User
-  - Admin
-  - Master
-
-- **Protected Routes**
-  - Authentication-aware routing
-
-- **Google OAuth**
-  - Seamless login via Firebase
-
-- **Secure API Requests**
-  - Axios interceptors for JWT handling
-
----
-
-## 🏗️ High-Level Architecture
-```
-
-User Interface (React 19 + Vite 7)
-│
-├── Routing Layer (React Router v7)
-│ ├── Public Routes (Login, Signup, Home)
-│ ├── Protected Routes (User Profile, Problems)
-│ └── Admin Routes (MasterRoute, AdminRoute)
-│
-├── State Management (Redux Toolkit)
-│ ├── User Slice (Auth, Roles, Preferences)
-│ └── UI Slice (Theme, Modals, Loading States)
-│
-├── Real-Time Layer
-│ ├── WebRTC (Peer-to-Peer Video/Audio)
-│ └── Socket.IO (Editor Sync, Signaling, Chat)
-│
-└── Data Layer
-├── Axios Interceptors (JWT passing)
-└── Backend API Gateway
-
-```
-
-
-
-## 🗂️ Project Structure
-```
-
-ranbhoomi-frontend/
-├── public/ # Static assets
-├── src/
-│ ├── assets/ # Images, icons
-│ ├── component/ # Reusable UI components
-│ │ ├── adminComponents/
-│ │ ├── ContestPageComponent/
-│ │ ├── InterviewPageComponent/ # tldraw, CodeMirror, WebRTC
-│ │ └── ProblemPageComponent/ # Markdown, Console, Splitters
-│ ├── customHooks/ # Shared hooks (useGetCurrentUser)
-│ ├── pages/ # Route-level pages
-│ │ ├── authenticationPages/
-│ │ ├── contestPages/
-│ │ ├── interviewPages/
-│ │ └── problemPages/
-│ ├── redux/ # Redux store & slices
-│ ├── utils/ # Constants, Firebase config, mock data
-│ ├── App.jsx # App router
-│ └── main.jsx # React root
-├── .gitignore
-├── eslint.config.js # ESLint 9
-├── package.json
-└── vite.config.js # Tailwind v4 & Vite config
-
-
-```
-
-## 🔗 Core Routes (High-Level)
-
-### 👤 Public & Auth Routes
-
-| Route | Component | Description |
-|------|----------|-------------|
-| `/` | Home.jsx | Landing page |
-| `/login` | Login.jsx | User login |
-| `/signup` | SignUp.jsx | User registration |
-| `/pricing` | PricingPage.jsx | Subscription plans |
-
----
-
-### 🛠️ Core Application Routes
-
-| Route | Component | Description |
-|------|----------|-------------|
-| `/problems` | ProblemListPage.jsx | Filterable problem list |
-| `/problems/:slug` | ProblemPage.jsx | Editor, Console, AI Chat |
-| `/contests` | ContestListPage.jsx | Available contests |
-| `/contests/:slug` | ContestInterface.jsx | Live contest arena |
-| `/interview/:roomId` | InterviewRoom.jsx | Editor + Video + Whiteboard |
-| `/community` | Community.jsx | Social feed |
-| `/roadmap` | RoadmapListPage.jsx | Learning guides |
-
----
-
-## ⚙️ Setup Instructions (Local)
-
-### 1️⃣ Prerequisites
-- Node.js **≥ 18**
-- npm or yarn
-
----
-
-### 2️⃣ Environment Variables
-
-Create a `.env` file in the root directory:
-
-```env
-VITE_API_BASE_URL=http://localhost:5000/api
-VITE_SOCKET_URL=http://localhost:5000
-
-# Firebase Config
-VITE_FIREBASE_API_KEY=your_firebase_api_key
-VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
-VITE_FIREBASE_PROJECT_ID=your_project_id
-
-```
-## ⚙️ Setup Instructions (Local)
-
-### 3️⃣ Install Dependencies
-```bash
-npm install
-```
-### 4️⃣ Run Development Server
-```bash
+```sh
+npm ci
 npm run dev
 ```
-### 5️⃣ Build for Production
-```bash
-npm run build
+
+Create a local `.env` using [`.env.example`](./.env.example) if one is not already
+configured. `VITE_API_URL` is the backend origin, without `/api`. Firebase's web
+API key enables Google sign-in. Browser environment variables are public: never
+put provider secrets, database credentials, or Judge0 credentials here.
+
+On Windows PowerShell, use `npm.cmd` if execution policy blocks `npm.ps1`.
+The backend must allow the frontend origin for cookies, HTTP requests, and
+Socket.IO connections. Production authentication requires HTTPS.
+
+## Source structure
+
+| Location | Responsibility |
+| --- | --- |
+| [`src/app/`](./src/app) | Application shell, lazy routes, access guards, error boundary, notifications |
+| [`src/features/`](./src/features) | Auth, home, problems, contests, interviews, roadmaps, community, profile, admin, premium |
+| Feature `pages/` | Route components and screen composition |
+| Feature `components/` | Focused views, forms, tables, and panels |
+| Feature `hooks/` | State, effects, fetching, and interaction behavior |
+| Feature `services/` | API operations and response contracts where shared or complex |
+| Feature `data/` | Static configuration and feature constants |
+| [`src/shared/`](./src/shared) | Navigation, reusable controls, loading/empty states, resize and polling hooks |
+| [`src/api/axios.js`](./src/api/axios.js) | Backend origin, request timeout, and cookie-enabled HTTP client |
+| [`src/store/`](./src/store) | Redux session state |
+| [`src/styles/`](./src/styles) | Theme tokens, base styles, markdown, responsive workspace behavior |
+| [`tests/`](./tests) | Contract tests and mocked browser regression suite |
+
+Pages load on demand. Firebase loads when Google sign-in is requested, and the
+whiteboard loads when its interview tab is opened. Features and shared modules
+must not import the application shell. The source check resolves relative
+imports and limits JavaScript/JSX source files to 300 lines.
+
+## Visual system
+
+Edit [`tokens.css`](./src/styles/tokens.css) for the shared palette:
+
+- Page: `#1a1a1a`
+- Panels: `#262626`
+- Editor: `#1e1e1e`
+- Primary text: `#f2f2f2`
+- Secondary text: `#b8b8b8`
+- Orange accent: `#ffa116`
+
+Use solid fills and borders. Decorative glow, blur, and animated background
+effects are excluded. Keyboard focus, reduced motion, labeled controls, mobile
+navigation, and vertically stacked mobile coding panels are supported.
+
+## Execution flows
+
+| Action | Transport and behavior |
+| --- | --- |
+| Practice Run | `run_code` over Socket.IO; sample cases, no persisted submission |
+| Practice Submit | `POST /api/submissions`; practice queue and submission history |
+| Contest Run | Shared `run_code` sample runner |
+| Contest Submit | `POST /api/contest-submissions`; contest context and dedicated queues |
+
+Judge0 execution remains on the backend's hosted API integration. Run results
+arrive over Socket.IO. Submit results use socket notifications with bounded
+HTTP polling as fallback; requests and timers are cancelled when the page leaves.
+Practice and contest Run share the backend rate limit.
+
+## Validation
+
+```sh
+npm run validate
+npm run test:browser
 ```
 
+`validate` runs source checks, ESLint with zero allowed warnings, six contract
+tests, and the production build. `test:browser` runs Playwright with mocked
+backend and execution traffic. It checks search, empty/error states, the four
+Run/Submit actions, key feature/admin routes, password reset tokens, protected
+routes, checkout amounts, and desktop/mobile layouts. It never creates real
+submissions, accounts, contests, or payments.
 
-**🧠 What This Frontend Demonstrates**
-- ✅ Real-time peer-to-peer collaboration (WebRTC + Socket.IO)
-- ✅ Complex editor & whiteboard integrations (CodeMirror 6 + tldraw)
-- ✅ Advanced data visualization & analytics (Recharts, Heatmaps)
-- ✅ Secure, scalable routing & authentication architecture
-- ✅ Production-level AI integration inside coding workflows
+The browser suite uses installed Microsoft Edge on Windows. Elsewhere install
+the Playwright browser with `npx playwright install chromium`. Set
+`PLAYWRIGHT_CHANNEL` to choose another installed browser. Screenshots and failure
+traces are written under ignored `.qa/`. A running development server on port
+5173 is reused; otherwise Playwright starts it.
+
+The Firebase dependency tree pins an older gRPC series. The package override
+selects the patched same-major `@grpc/grpc-js` release; keep it until the upstream
+pin is fixed. Judge0, Google sign-in, live payments/webhooks, databases, and
+multi-user media collaboration still require live integration checks. The
+editor and whiteboard libraries also produce large lazy chunks; inspect bundle
+sizes when adding features.
+
+## Production build
+
+```sh
+npm run build
+npm run preview
+```
+
+Serve `dist/` with an SPA fallback to `index.html`. The existing Vercel rewrite
+configuration supports deep links. Configure the real backend origin at build
+time. Build output is generated and is not source.
